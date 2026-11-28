@@ -59,24 +59,10 @@
     @media(max-width:900px){main{grid-template-columns:1fr}.contact-info{padding:60px 24px}.footer-grid{grid-template-columns:1fr}}
     @media(max-width:620px){.site-nav{padding:12px 14px}.site-nav nav{display:none}.nav-tools{margin-inline-start:auto;gap:6px}.profile span{font-size:13px}.form-side{padding:28px 14px}.form-card{padding:34px 20px;border-radius:20px}.form-card h1{font-size:29px}.contact-info h2{font-size:29px}.info-item{padding:18px 16px;gap:14px}.info-item .value{font-size:16px}footer{margin-top:35px}}
   </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body>
-  <header class="site-nav" aria-label="التنقل الرئيسي">
-    <nav aria-label="القائمة الرئيسية">
-      <a href="index.html">الرئيسية</a>
-      <a href="courses.html">الكورسات</a>
-      <a href="#">الجلسات المباشرة</a>
-      <a href="#">المكتبة</a>
-      <a href="#">المدونة</a>
-      <a href="support.html" aria-current="page">اتصل بنا</a>
-    </nav>
-    <div class="nav-tools">
-      <button class="tool" type="button" aria-label="العملة">EGP</button>
-      <button class="tool" type="button" aria-label="اللغة">🌐</button>
-      <button class="tool" type="button" aria-label="الإشعارات">♧</button>
-      <div class="profile"><div class="avatar" aria-hidden="true">م</div><span>مرحبا mohajmed</span></div>
-    </div>
-  </header>
+  <header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 
   <main>
     <section class="form-side" aria-labelledby="support-title">
@@ -165,6 +151,7 @@
       }
     });
   </script>
+  <script src="/site-navbar.js" defer></script>
   <script src="/site-branding.js" defer></script>
 </body>
 </html>
