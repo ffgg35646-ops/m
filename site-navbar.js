@@ -18,7 +18,6 @@
   const links = [
     {key:"home",label:"الرئيسية",href:"index.html"},
     {key:"courses",label:"الكورسات",href:"public-courses.html"},
-    {key:"live",label:"الجلسات المباشرة",href:"index.html#live"},
     {key:"library",label:"المكتبة",href:"public-library.html"},
     {key:"blog",label:"المدونة",href:"public-blog.html"},
     {key:"support",label:"تواصل معنا",href:"support.html"}
@@ -45,7 +44,7 @@
       '<div class="global-site-actions">',
         '<a class="global-register" href="register.html">إنشاء حساب</a>',
         '<a class="global-login" href="login.html">تسجيل الدخول</a>',
-        '<span class="global-site-currency" aria-label="العملة">EGP</span>',
+        '<span class="global-site-currency" id="currencyLabel" aria-label="العملة">EGP</span>',
       '</div>',
       '<nav class="global-site-mobile-links" aria-label="القائمة الرئيسية للموبايل">'+links.map(linkMarkup).join("")+'</nav>',
     '</header>'
