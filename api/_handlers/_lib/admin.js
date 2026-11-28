@@ -4,11 +4,15 @@ const { db, collectionName } = require("./auth");
 
 const ADMIN_ROLES = new Set([
   "admin", "super_admin", "owner", "administrator",
-  "مدير النظام", "مدير", "مسؤول"
+  "مدير النظام", "مدير", "مسؤول", "مالك"
 ]);
 
 function normalizeRole(value) {
-  return String(value || "").trim().toLocaleLowerCase("ar");
+  return String(value ?? "")
+    .normalize("NFKC")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
 }
 
 function roleAllows(roleRecord, permission) {
