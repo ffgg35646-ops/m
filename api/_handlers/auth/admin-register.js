@@ -2,7 +2,7 @@
 
 const { db, collectionName, json, method, hashPassword } = require("../_lib/auth");
 
-const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function text(value, max = 180) { return String(value ?? "").trim().slice(0, max); }
 
 module.exports = async function handler(req, res) {
