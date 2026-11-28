@@ -27,10 +27,10 @@ module.exports = async function handler(req, res) {
     let roleRecord = null;
     if (!builtInAdmin) {
       const rolesCollection = process.env.PLATFORM_ROLES_COLLECTION || "platform_roles";
-      roleRecord = await database.collection(rolesCollection).findOne({
-        isActive: { $ne: false },
-        roleName: { $regex: "^" + role.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", $options: "i" }
-      });
+      const savedRoles = await database.collection(rolesCollection).find({
+        isActive: { $ne: false }
+      }, { projection: { roleName: 1 } }).toArray();
+      roleRecord = savedRoles.find(item => normalizeRole(item.roleName) === normalizeRole(role));
       if (!roleRecord) {
         return json(res, 403, { ok: false, message: "هذا الحساب ليس له دور إداري مفعّل." });
       }
