@@ -429,7 +429,7 @@ function closeEditor() { closeModal("editorBackdrop");$("editorForm").reset(); }
 async function apiAction(payload) {
   const response=await fetch("/api/admin/users",{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const data=await response.json();
-  if(response.status===401){location.replace("login.html");return null;}
+  if(response.status===401){location.replace("/admin-login.html");return null;}
   if(!response.ok||!data.ok) throw new Error(data.message||"تعذر تنفيذ العملية.");
   return data;
 }
@@ -551,7 +551,7 @@ async function loadUsers(showLoading=true) {
   if(showLoading){$("loadState").hidden=false;$("loadState").className="state";$("loadState").textContent="جارٍ تحميل المستخدمين والتحقق من الصلاحيات...";$("appContent").hidden=true;}
   try {
     const response=await fetch("/api/admin/users",{credentials:"same-origin",cache:"no-store"});
-    if(response.status===401){location.replace("login.html");return;}
+    if(response.status===401){location.replace("/admin-login.html");return;}
     const data=await response.json();
     if(!response.ok||!data.ok) throw new Error(data.message||"تعذر تحميل المستخدمين.");
     if(data.capabilities?.students){
@@ -619,7 +619,7 @@ document.addEventListener("keydown",event=>{
 });
 $("profileLogoutBtn").addEventListener("click",async()=>{
   $("profileLogoutBtn").disabled=true;
-  try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"});}finally{location.replace("login.html");}
+  try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({scope:"admin"})});}finally{location.replace("/admin-login.html");}
 });
 
 loadSiteInfo();
