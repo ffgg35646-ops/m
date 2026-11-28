@@ -344,7 +344,12 @@ footer .footer-grid section:last-child .footer-line a:hover{color:#20b9ad;transf
     grid.replaceChildren();
     if (!state.filtered.length) {
       const empty = node("div","state");
-      empty.append(node("strong","","لا توجد كورسات مطابقة"),node("span","","جرّب تغيير الفلاتر أو البحث عن مادة أخرى."));
+      empty.append(
+        node("strong","",state.courses.length ? "لا توجد كورسات مطابقة" : "لا توجد كورسات منشورة حالياً"),
+        node("span","",state.courses.length
+          ? "جرّب تغيير الفلاتر أو البحث عن مادة أخرى."
+          : "لم تتم إضافة كورسات للعرض بعد. ستظهر الكورسات هنا بمجرد نشرها من لوحة الإدارة.")
+      );
       grid.appendChild(empty);
       pagination.hidden = true;
       return;
