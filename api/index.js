@@ -57,13 +57,36 @@ const routes = Object.freeze({
   "support/messages": require("./_handlers/support/messages"),
 });
 
-module.exports = async function apiRouter(req, res) {
-  const captured = req.query && req.query.__apiRoute;
-  const route = (Array.isArray(captured) ? captured.join("/") : String(captured || ""))
-    .replace(/^\/+|\/+$/g, "")
-    .replace(/\.js$/i, "");
+function getRoute(req) {
+  // The rewrite passes the captured path as ?path=... .
+  // Keep __apiRoute as a backwards-compatible fallback for existing URLs.
+  let captured = req.query?.path ?? req.query?.__apiRoute;
 
+  // Some Vercel/runtime combinations expose rewritten query parameters
+  // differently; parse the request URL as a final fallback.
+  if (captured == null || captured === "") {
+    try {
+      const url = new URL(req.url || "/", "http://localhost");
+      captured = url.searchParams.get("path") || url.searchParams.get("__apiRoute");
+    } catch (_) {
+      captured = "";
+    }
+  }
+
+  let route = Array.isArray(captured) ? captured.join("/") : String(captured || "");
+  try {
+    route = decodeURIComponent(route);
+  } catch (_) {
+    // Keep the original value; unmatched paths are rejected by the route map.
+  }
+
+  return route.replace(/^\/+|\/+$/g, "").replace(/\.js$/i, "");
+}
+
+module.exports = async function apiRouter(req, res) {
+  const route = getRoute(req);
   const handler = routes[route];
+
   if (!handler) {
     res.statusCode = 404;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
