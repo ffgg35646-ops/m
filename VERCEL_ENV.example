@@ -7,8 +7,10 @@ AUTH_COLLECTION=admins
 # OWNER_ADMIN_ID=MongoDB_object_id_of_owner_admin
 # PLATFORM_ROLES_COLLECTION=platform_roles
 
-RESEND_API_KEY=re_...
-EMAIL_FROM=منصة علي عليان الدولية <no-reply@your-verified-domain.com>
+GMAIL_USER=your-gmail-address@gmail.com
+GMAIL_APP_PASSWORD=your-16-character-google-app-password
+# Optional sender display name/address; defaults to GMAIL_USER
+EMAIL_FROM=منصة علي عليان الدولية <your-gmail-address@gmail.com>
 RESET_CODE_SECRET=replace-with-a-long-random-secret-at-least-32-characters
 APP_URL=https://your-production-domain.com
 # Registration and password-recovery codes are stored hashed in MongoDB collections.
