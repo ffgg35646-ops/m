@@ -19,17 +19,10 @@ body{font-family:'Cairo','Tajawal',sans-serif;background:#f3f5f8;color:#1e293b;o
 .teal-btn:active{transform:scale(.99)}
 .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
 </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body id="top" class="min-h-screen flex flex-col">
-<header class="sticky top-0 z-40 w-full bg-white border-b border-slate-200/80 shadow-sm">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-<div class="flex items-center gap-4 lg:gap-7 min-w-0">
-<a href="index.html" class="flex items-center gap-2 shrink-0" title="منصة علي عليان الدولية"><span class="w-9 h-9 rounded-full overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center"><svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#e2e8f0"/><circle cx="32" cy="24" r="11" fill="#475569"/><path d="M12 60 C12 43 52 43 52 60Z" fill="#1e293b"/></svg></span></a>
-<nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-semibold text-slate-600"><a href="index.html" class="hover:text-[#0c8ea6]">الرئيسية</a><a href="courses.html" class="hover:text-[#0c8ea6]">الكورسات</a><a href="#" class="hover:text-[#0c8ea6]">الجلسات المباشرة</a><a href="#" class="hover:text-[#0c8ea6]">المكتبة</a><a href="#" class="hover:text-[#0c8ea6]">المدونة</a><a href="support.html" class="hover:text-[#0c8ea6]">تواصل معنا</a></nav></div>
-<div class="flex items-center gap-2 shrink-0"><a href="register.html" class="px-4 h-9 rounded-lg text-sm font-bold text-white bg-[#0c8ea6] inline-flex items-center">إنشاء حساب</a><a href="login.html" class="px-4 h-9 rounded-lg text-sm font-bold text-[#0c8ea6] border border-[#0c8ea6] inline-flex items-center">تسجيل الدخول</a><span class="px-2.5 h-9 rounded-full border border-slate-200 text-xs font-bold text-[#1c8ed6] inline-flex items-center">EGP</span></div>
-</div>
-<div class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar px-4 py-2 border-t border-slate-100 bg-slate-50 text-xs font-semibold"><a href="index.html" class="whitespace-nowrap">الرئيسية</a><a href="courses.html" class="whitespace-nowrap">الكورسات</a><a href="support.html" class="whitespace-nowrap">تواصل معنا</a></div>
-</header>
+<header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 <main class="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
 <div class="w-full max-w-6xl bg-white rounded-3xl shadow-[0_14px_45px_rgba(15,23,42,0.07)] border border-slate-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 <section class="lg:col-span-6 promo-panel text-white p-6 sm:p-9 lg:p-10 flex flex-col justify-between">
@@ -140,5 +133,6 @@ form.addEventListener('submit',async event=>{
 });
 loadAcademic();
 </script>
+  <script src="/site-navbar.js" defer></script>
   <script src="/site-branding.js" defer></script>
 </body></html>
