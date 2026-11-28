@@ -266,7 +266,7 @@ async function api(action,data={}){
     body:action?JSON.stringify({action,...data}):undefined
   });
   let result={};try{result=await response.json()}catch(_){}
-  if(response.status===401){location.replace("login.html");throw new Error("انتهت جلسة الدخول.");}
+  if(response.status===401){location.replace("/admin-login.html");throw new Error("انتهت جلسة الدخول.");}
   if(!response.ok||!result.ok)throw new Error(result.message||"تعذر تنفيذ الطلب.");
   return result;
 }
@@ -596,8 +596,8 @@ adminMenuBtn.addEventListener("click",event=>{event.stopPropagation();const open
 document.addEventListener("click",event=>{if(!event.target.closest(".user-menu")){adminProfileMenu.hidden=true;adminMenuBtn.setAttribute("aria-expanded","false");}});
 $("profileLogoutBtn").addEventListener("click",async()=>{
   $("profileLogoutBtn").disabled=true;
-  try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"});}catch(_){}
-  location.replace("login.html");
+  try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({scope:"admin"})});}catch(_){}
+  location.replace("/admin-login.html");
 });
 loadData(true);
 </script>
