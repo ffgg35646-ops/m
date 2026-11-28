@@ -33,7 +33,7 @@ h2{margin:0;text-align:center;font-size:29px;font-weight:800;color:#34204e}
 .field input{width:100%;height:54px;padding:0 16px;border:1px solid #e5deed;border-radius:13px;background:#fbfaff;color:#271b3b;font:500 15px "Tajawal",sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .field input:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.12)}
 .password-row{position:relative}.password-row input{padding-left:52px}.toggle-pass{position:absolute;left:8px;top:7px;width:40px;height:40px;border:0;border-radius:9px;background:transparent;color:#8b7ca3;cursor:pointer}
-.forgot-row{display:flex;justify-content:flex-start;margin:-4px 0 22px}.forgot-row a{color:#6d28d9;font-size:13px;font-weight:800;text-decoration:none}.forgot-row a:hover{text-decoration:underline}
+.forgot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-4px 0 22px}.forgot-row a{color:#6d28d9;font-size:13px;font-weight:800;text-decoration:none}.forgot-row a:hover{text-decoration:underline}.forgot-row .register-link{color:#4c1d95}
 .submit{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(110deg,#7c3aed,#5b21b6);color:#fff;font:800 16px "Tajawal",sans-serif;cursor:pointer;box-shadow:0 9px 20px rgba(109,40,217,.2);transition:transform .18s,box-shadow .18s,filter .18s}
 .submit:hover{filter:brightness(1.05);box-shadow:0 12px 24px rgba(109,40,217,.27)}.submit:active{transform:scale(.985)}.submit:disabled{opacity:.7;cursor:wait}
 .message{margin-top:17px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:11px;font-size:13px;line-height:1.8}.message:empty{display:none}.message.error{background:#fff1f2;border-color:#fecdd3;color:#be123c}.message.success{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
@@ -57,7 +57,7 @@ h2{margin:0;text-align:center;font-size:29px;font-weight:800;color:#34204e}
       <form id="adminLoginForm" novalidate>
         <div class="field"><label for="identity">البريد الإلكتروني أو رقم الهاتف</label><input id="identity" type="text" autocomplete="username" dir="auto" required></div>
         <div class="field"><label for="password">كلمة المرور</label><div class="password-row"><input id="password" type="password" autocomplete="current-password" required><button class="toggle-pass" id="togglePass" type="button" aria-label="إظهار كلمة المرور">◉</button></div></div>
-        <div class="forgot-row"><a href="/admin-forgot-password.html">نسيت كلمة المرور؟</a></div>
+        <div class="forgot-row"><a href="/admin-forgot-password.html">نسيت كلمة المرور؟</a><a class="register-link" href="/admin-register.html">إنشاء حساب</a></div>
         <button class="submit" id="submitBtn" type="submit">دخول لوحة الإدارة</button>
         <div class="message" id="message" role="status" aria-live="polite"></div>
       </form>
