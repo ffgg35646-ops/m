@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
       tokenHash,
       expiresAt: { $gt: new Date() }
     });
-    if (!session || !isAdminRole(session.role)) {
+    if (!session || session.sessionType === "student" || !isAdminRole(session.role)) {
       return json(res, 403, { ok: false, message: "ليس لديك صلاحية دخول لوحة الإدارة." });
     }
 
