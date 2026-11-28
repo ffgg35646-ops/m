@@ -537,7 +537,7 @@ async function saveStructure(nextStructure, successMessage) {
       body: JSON.stringify({ structure: nextStructure })
     });
     if (response.status === 401 || response.status === 403) {
-      location.replace("login.html");
+      location.replace("/admin-login.html");
       return false;
     }
     const data = await response.json();
@@ -680,7 +680,7 @@ async function loadStructure() {
   $("appContent").hidden = true;
   try {
     const response = await fetch("/api/admin/academic-structure", { credentials:"same-origin", cache:"no-store" });
-    if (response.status === 401 || response.status === 403) { location.replace("login.html"); return; }
+    if (response.status === 401 || response.status === 403) { location.replace("/admin-login.html"); return; }
     const data = await response.json();
     if (!response.ok || !data.ok) throw new Error(data.message || "تعذر تحميل الهيكل الأكاديمي.");
     state.structure = data.structure || { categories:[], years:[], subjects:[] };
@@ -702,7 +702,7 @@ async function loadStructure() {
 async function loadAdminHeader() {
   try {
     const response = await fetch("/api/admin/dashboard", { credentials:"same-origin", cache:"no-store" });
-    if (response.status === 401 || response.status === 403) { location.replace("login.html"); return; }
+    if (response.status === 401 || response.status === 403) { location.replace("/admin-login.html"); return; }
     const data = await response.json();
     if (!response.ok || !data.ok) return;
     const name = data.admin?.name || "مدير النظام";
@@ -792,7 +792,7 @@ document.addEventListener("keydown", event => {
 $("profileLogoutBtn").addEventListener("click", async () => {
   $("profileLogoutBtn").disabled = true;
   try { await fetch("/api/auth/logout", { method:"POST", credentials:"same-origin" }); }
-  finally { location.replace("login.html"); }
+  finally { location.replace("/admin-login.html"); }
 });
 
 loadAdminHeader();
