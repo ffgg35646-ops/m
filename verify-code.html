@@ -26,9 +26,10 @@ main{flex:1;display:grid;place-items:center;padding:34px 16px}
 footer{text-align:center;background:#0e1726;color:#99a8ba;padding:18px;font-size:10px}
 @media(max-width:600px){.top{height:60px;padding:0 15px}.card{max-width:460px}.head{padding:25px 18px}.body{padding:25px 20px 28px}.head h1{font-size:21px}.code{letter-spacing:9px;padding-left:16px}}
 </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html"><span class="mark">ع</span><span>منصة علي عليان الدولية<small>TEACHING PORTALS</small></span></a><a href="login.html">تسجيل الدخول</a></header>
+<header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 <main><section class="card">
 <div class="head"><div class="icon" id="headIcon">✉️</div><h1 id="pageTitle">تأكيد البريد الإلكتروني</h1><p id="pageSubtitle">خطوة أخيرة لتفعيل حسابك بأمان</p></div>
 <div class="body">
@@ -122,5 +123,6 @@ $("resendBtn").addEventListener("click",async()=>{
 });
 startCooldown();
 </script>
+  <script src="/site-navbar.js" defer></script>
   <script src="/site-branding.js" defer></script>
 </body></html>
