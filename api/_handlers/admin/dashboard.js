@@ -1,5 +1,5 @@
 const crypto = require("crypto");
-const { db, collectionName, json, method } = require("../_lib/auth");
+const { db, collectionName, json, method, isAdminRole } = require("../_lib/auth");
 
 const numberEnv = (name) => {
   if (process.env[name] === undefined || process.env[name] === "") return null;
@@ -25,8 +25,7 @@ module.exports = async function handler(req, res) {
       tokenHash,
       expiresAt: { $gt: new Date() }
     });
-    const allowedRoles = ["admin", "super_admin", "owner", "administrator", "مدير النظام", "مدير", "مسؤول"];
-    if (!session || !allowedRoles.includes(session.role)) {
+    if (!session || !isAdminRole(session.role)) {
       return json(res, 403, { ok: false, message: "ليس لديك صلاحية دخول لوحة الإدارة." });
     }
 
