@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b21b6">
+<title>إنشاء حساب الإدارة | منصة علي عليان الدولية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--purple:#6d28d9;--ink:#25183b;--muted:#857b99;--line:#e9e2f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 14% 14%,#ede9fe 0,transparent 32%),radial-gradient(circle at 90% 85%,#ddd6fe 0,transparent 28%),#f7f5fb;color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif}
+.card{width:min(100%,540px);padding:38px;background:#fff;border:1px solid #eee8f7;border-radius:25px;box-shadow:0 25px 70px rgba(61,35,103,.13)}
+.mark{width:58px;height:58px;margin:0 auto 17px;display:grid;place-items:center;border-radius:18px;background:#f1eafe;color:var(--purple);font-size:27px}
+h1{margin:0;text-align:center;font-size:27px;font-weight:800}.subtitle{margin:8px 0 25px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+.field{margin:16px 0}.field label{display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#44365a}
+.field input{width:100%;height:52px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:#fbfaff;color:#271b3b;font:500 15px "Tajawal",sans-serif;outline:none}
+.field input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px #8b5cf620}
+button{width:100%;height:53px;margin-top:7px;border:0;border-radius:12px;background:linear-gradient(110deg,#7c3aed,#5b21b6);color:#fff;font:800 16px "Tajawal",sans-serif;cursor:pointer;box-shadow:0 8px 18px #6d28d922}
+button:disabled{opacity:.7;cursor:wait}
+.message{margin-top:15px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:11px;font-size:13px;line-height:1.8}.message:empty{display:none}.message.error{background:#fff1f2;border-color:#fecdd3;color:#be123c}.message.success{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.back{display:block;margin-top:22px;text-align:center;color:#6d28d9;font-weight:800;font-size:13px;text-decoration:none}.back:hover{text-decoration:underline}
+.security{margin-top:17px;text-align:center;color:#8d829d;font-size:11px;line-height:1.8}
+@media(max-width:520px){.card{padding:28px 21px;border-radius:20px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark">♙</div>
+  <h1>إنشاء حساب الإدارة</h1>
+  <p class="subtitle" id="subtitle">أنشئ حساب المسؤول الأول للمنصة.</p>
+  <form id="registerForm" novalidate>
+    <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required></div>
+    <div class="field"><label for="phone">رقم الهاتف (اختياري)</label><input id="phone" name="phone" type="tel" autocomplete="tel" dir="ltr" maxlength="40"></div>
+    <div class="field"><label for="password">كلمة المرور</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></div>
+    <div class="field"><label for="confirmPassword">تأكيد كلمة المرور</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></div>
+    <button id="submitBtn" type="submit">إنشاء حساب الإدارة</button>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+  </form>
+  <a class="back" href="/admin-login.html">العودة إلى تسجيل دخول الإدارة</a>
+  <div class="security">التسجيل متاح لإنشاء حساب المسؤول الأول فقط. بعد إنشائه، تُغلق صفحة التسجيل العامة تلقائياً.</div>
+</main>
+<script>
+const form=document.getElementById("registerForm");
+const message=document.getElementById("message");
+const button=document.getElementById("submitBtn");
+function show(value,type="error"){message.textContent=value;message.className="message "+type;}
+async function checkAvailability(){
+  try{
+    const response=await fetch("/api/auth/admin-register",{method:"GET",cache:"no-store",credentials:"same-origin"});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.ok)throw new Error(data.message||"تعذر التحقق من حالة التسجيل.");
+    if(!data.available){
+      form.hidden=true;
+      document.getElementById("subtitle").textContent="تم إنشاء حساب الإدارة الأول بالفعل. تسجيل الحسابات الجديدة من الصفحة العامة مغلق.";
+      show("يوجد حساب إدارة بالفعل. سجّل الدخول أو اطلب من مسؤول المنصة إنشاء حساب إضافي لك.","error");
+    }
+  }catch(error){show(error.message||"تعذر التحقق من حالة التسجيل.");}
+}
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("email").value.trim().toLowerCase();
+  const phone=document.getElementById("phone").value.trim();
+  const password=document.getElementById("password").value;
+  const confirm=document.getElementById("confirmPassword").value;
+  if(name.length<2){show("أدخل الاسم بالكامل.");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show("أدخل بريداً إلكترونياً صحيحاً.");return;}
+  if(password.length<8){show("كلمة المرور يجب ألا تقل عن 8 أحرف.");return;}
+  if(password!==confirm){show("كلمتا المرور غير متطابقتين.");return;}
+  button.disabled=true;button.textContent="جارٍ إنشاء الحساب...";
+  try{
+    const response=await fetch("/api/auth/admin-register",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,phone,password})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.ok)throw new Error(data.message||"تعذر إنشاء حساب الإدارة.");
+    show("تم إنشاء حساب الإدارة بنجاح. سيتم تحويلك إلى صفحة تسجيل الدخول.","success");
+    form.reset();
+    setTimeout(()=>location.replace("/admin-login.html"),1200);
+  }catch(error){show(error.message||"تعذر إنشاء حساب الإدارة.");}
+  finally{button.disabled=false;button.textContent="إنشاء حساب الإدارة";}
+});
+checkAvailability();
+</script>
+</body>
+</html>
