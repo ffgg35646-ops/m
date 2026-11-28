@@ -1,4 +1,4 @@
-const { db, collectionName, json, method, safeEqual } = require("../_lib/auth");
+const { db, collectionName, json, method, safeEqual, isAdminRole, normalizeRole } = require("../_lib/auth");
 const crypto = require("crypto");
 const { promisify } = require("util");
 const scrypt = promisify(crypto.scrypt);
@@ -46,12 +46,12 @@ module.exports = async function handler(req, res) {
       createdAt:new Date(), expiresAt:sessionExpiresAt
     });
     res.setHeader("Set-Cookie",`ali_admin_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Expires=${sessionExpiresAt.toUTCString()}; Max-Age=${sessionMaxAge}`);
-    const adminRoles = new Set(["admin","super_admin","owner","administrator","مدير النظام","مدير","مسؤول"]);
-    let redirect = adminRoles.has(String(role).trim().toLowerCase()) ? "admin.html" : "dashboard.html";
+    let redirect = isAdminRole(role) ? "admin.html" : "dashboard.html";
     if (redirect === "dashboard.html" && matchedCollection === adminCollection) {
       const rolesCollection = process.env.PLATFORM_ROLES_COLLECTION || "platform_roles";
       const savedRoles = await database.collection(rolesCollection).find({ isActive: { $ne: false } }).toArray();
-      const hasAdminRole = savedRoles.some(item => String(item.roleName || "").trim().toLowerCase() === String(role).trim().toLowerCase());
+      const normalizedRole = normalizeRole(role);
+      const hasAdminRole = savedRoles.some(item => normalizeRole(item.roleName) === normalizedRole);
       if (hasAdminRole) redirect = "admin-users.html";
     }
     return json(res,200,{ok:true,redirect});
