@@ -48,6 +48,11 @@ function isAdminRole(role) {
   return ADMIN_ROLES.has(normalizeRole(role));
 }
 
+function isMissingCollectionError(error) {
+  return Number(error?.code) === 26 ||
+    String(error?.codeName || "").toLowerCase() === "namespacenotfound";
+}
+
 function json(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json; charset=utf-8").json(body);
 }
@@ -76,4 +81,4 @@ function safeEqual(a, b) {
   return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
-module.exports = { db, collectionName, json, method, hashCode, hashPassword, safeEqual, required, normalizeRole, isAdminRole };
+module.exports = { db, collectionName, json, method, hashCode, hashPassword, safeEqual, required, normalizeRole, isAdminRole, isMissingCollectionError };
