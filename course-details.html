@@ -30,19 +30,10 @@ footer{background:#0f172a;color:#cbd5e1;padding:45px 0 20px}.f-grid{display:grid
 @media(max-width:900px){.detail{grid-template-columns:1fr}.content{order:1}.preview{order:2}.f-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.nav{padding:10px 13px;flex-wrap:wrap}.nav nav{order:3;width:100%;gap:13px;overflow:auto;white-space:nowrap}.nav nav a{font-size:12px}.actions{margin-inline-start:auto}.btn{padding:9px 11px;font-size:11px}.tool{height:36px;min-width:37px}.wrap{padding:0 14px}.chero{padding:30px 0}.chero h1{font-size:23px}.detail{padding-top:19px}.preview{padding:17px;min-height:330px}.preview-empty{min-height:270px}.content{padding:14px 10px}}
 </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body>
-<header class="nav" data-shared-page-nav>
-  <img class="logo" data-site-logo alt="شعار المنصة" hidden>
-  <nav aria-label="القائمة الرئيسية">
-    <a href="index.html">الرئيسية</a><a href="public-courses.html" aria-current="page">الكورسات</a><a href="public-library.html">المكتبة</a><a href="public-blog.html">المدونة</a><a href="support.html">اتصل بنا</a>
-  </nav>
-  <div class="actions">
-    <a class="btn btn-outline" href="login.html">تسجيل الدخول</a>
-    <a class="btn btn-primary" href="register.html">إنشاء حساب</a>
-    <button class="tool" type="button" aria-label="اللغة">🌐</button><span class="tool">EGP</span>
-  </div>
-</header>
+<header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 
 <section class="chero">
   <div class="wrap">
@@ -217,7 +208,8 @@ footer{background:#0f172a;color:#cbd5e1;padding:45px 0 20px}.f-grid{display:grid
   loadCourse();
 })();
 </script>
-<script src="/site-branding.js" defer></script>
+<script src="/site-navbar.js" defer></script>
+  <script src="/site-branding.js" defer></script>
 <script src="/student-navbar.js" defer></script>
 </body>
 </html>
