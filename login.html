@@ -21,43 +21,10 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="sticky top-0 z-40 w-full bg-white border-b border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-4 lg:gap-7 min-w-0">
-        <a href="index.html" class="flex items-center gap-2 shrink-0" title="منصة علي عليان الدولية">
-          <span class="w-9 h-9 rounded-full overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center">
-            <svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#e2e8f0" /><circle cx="32" cy="24" r="11" fill="#475569" /><path d="M12 60 C12 43, 52 43, 52 60 Z" fill="#1e293b" /></svg>
-          </span>
-        </a>
-        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-semibold text-slate-600">
-          <a href="index.html" class="hover:text-[#0c8ea6] transition-colors py-1">الرئيسية</a>
-          <a href="courses.html" class="hover:text-[#0c8ea6] transition-colors py-1">الكورسات</a>
-          <a href="#live" class="hover:text-[#0c8ea6] transition-colors py-1">الجلسات المباشرة</a>
-          <a href="#library" class="hover:text-[#0c8ea6] transition-colors py-1">المكتبه</a>
-          <a href="#blog" class="hover:text-[#0c8ea6] transition-colors py-1">المدونة</a>
-          <a href="support.html" class="hover:text-[#0c8ea6] transition-colors py-1">تواصل معنا</a>
-        </nav>
-      </div>
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <button type="button" id="registerNavBtn" href="register.html" class="px-3.5 sm:px-4 h-9 rounded-lg text-xs sm:text-sm font-bold text-white bg-[#0c8ea6] hover:bg-[#09788d] transition-colors shadow-xs inline-flex items-center justify-center">إنشاء حساب</a>
-        <a href="#login-form" class="px-3.5 sm:px-4 h-9 rounded-lg text-xs sm:text-sm font-bold text-[#0c8ea6] border border-[#0c8ea6] bg-white hover:bg-[#0c8ea6]/5 transition-colors inline-flex items-center justify-center">تسجيل الدخول</a>
-        <button type="button" id="langToggleBtn" aria-label="اللغة" class="w-9 h-9 rounded-full border border-slate-200 text-[#1c8ed6] hover:bg-slate-50 flex items-center justify-center transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </button>
-        <span class="px-2.5 h-9 rounded-full border border-slate-200 text-xs font-bold text-[#1c8ed6] inline-flex items-center justify-center select-none">EGP</span>
-      </div>
-    </div>
-    <div class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar px-4 py-2 border-t border-slate-100 bg-slate-50/80 text-xs font-semibold">
-      <a href="index.html" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">الرئيسية</a>
-      <a href="courses.html" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">الكورسات</a>
-      <a href="#live" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">الجلسات المباشرة</a>
-      <a href="#library" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">المكتبه</a>
-      <a href="#blog" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">المدونة</a>
-      <a href="support.html" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">تواصل معنا</a>
-    </div>
-  </header>
+  <header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 
   <main class="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
     <div class="w-full max-w-6xl bg-white rounded-3xl shadow-[0_14px_45px_rgba(15,23,42,0.07)] border border-slate-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
@@ -182,6 +149,7 @@
 
     passkeyBtn.addEventListener('click', () => showMessage('تسجيل الدخول بمفتاح المرور غير مفعّل بعد.','info'));
   </script>
+  <script src="/site-navbar.js" defer></script>
   <script src="/site-branding.js" defer></script>
 </body>
 </html>
