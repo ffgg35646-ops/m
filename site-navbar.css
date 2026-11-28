@@ -2,7 +2,7 @@
 .global-site-navbar{
   position:sticky;top:0;z-index:1000;width:100%;min-height:76px;
   display:flex;flex-direction:row;direction:rtl;align-items:center;
-  justify-content:space-between;gap:18px;padding:12px clamp(14px,2.5vw,32px);
+  justify-content:space-between;gap:10px;padding:12px clamp(14px,2.5vw,32px);
   background:#fff;border-bottom:1px solid #e5e7eb;
   box-shadow:0 2px 12px rgba(15,92,130,.06);
   font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;
@@ -24,7 +24,7 @@
   font-size:25px;font-weight:800;
 }
 .global-site-links{
-  display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:center;
+  display:flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-start;
   flex-wrap:wrap;gap:8px;direction:rtl;
 }
 .global-site-links a{
@@ -47,7 +47,7 @@
 }
 .global-site-actions{
   display:flex;align-items:center;justify-content:flex-start;gap:8px;
-  flex:0 0 auto;direction:rtl;
+  flex:0 0 auto;direction:rtl;margin-inline-start:auto;
 }
 .global-site-actions a{
   display:inline-flex;align-items:center;justify-content:center;min-height:44px;
@@ -70,7 +70,7 @@
 }
 .global-site-mobile-links{display:none}
 @media(max-width:1120px){
-  .global-site-navbar{gap:12px;padding-inline:16px}
+  .global-site-navbar{gap:8px;padding-inline:16px}
   .global-site-links{gap:5px}
   .global-site-links a{padding-inline:10px;font-size:14px}
   .global-site-actions{gap:6px}
