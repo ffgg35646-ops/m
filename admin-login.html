@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b21b6">
+<title>دخول الإدارة | منصة علي عليان الدولية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--purple:#6d28d9;--purple-dark:#4c1d95;--ink:#201638;--muted:#857b99;--line:#e9e2f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 14% 14%,#ede9fe 0,transparent 32%),radial-gradient(circle at 90% 85%,#ddd6fe 0,transparent 28%),#f7f5fb;color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif}
+.admin-shell{width:min(100%,980px);min-height:590px;display:grid;grid-template-columns:1.02fr .98fr;overflow:hidden;background:#fff;border:1px solid #eee8f7;border-radius:28px;box-shadow:0 28px 80px rgba(61,35,103,.13)}
+.admin-aside{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:44px;background:linear-gradient(145deg,#7c3aed,#5b21b6 60%,#3b0764);color:#fff}
+.admin-aside:before,.admin-aside:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;pointer-events:none}
+.admin-aside:before{width:380px;height:380px;left:-170px;top:-150px}
+.admin-aside:after{width:290px;height:290px;right:-130px;bottom:-130px}
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
+.brand-mark{width:54px;height:54px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:rgba(255,255,255,.14);font-size:27px}
+.brand b{display:block;font-size:18px}.brand small{display:block;margin-top:2px;color:#e9ddff;font:700 10px Arial;letter-spacing:1.5px}
+.aside-copy{position:relative;z-index:1;margin:50px 0}
+.aside-copy .overline{display:inline-flex;padding:7px 13px;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700}
+.aside-copy h1{font-size:37px;line-height:1.45;margin:18px 0 12px}.aside-copy p{max-width:390px;margin:0;color:#eee5ff;font-size:16px;line-height:2}
+.aside-foot{position:relative;z-index:1;color:#e9ddff;font-size:12px}
+.admin-form-area{display:flex;align-items:center;justify-content:center;padding:52px 46px}
+.form-wrap{width:100%;max-width:360px}
+.shield{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 19px;border-radius:18px;background:#f1eafe;color:var(--purple);font-size:27px;box-shadow:inset 0 0 0 1px #e7dbfb}
+h2{margin:0;text-align:center;font-size:29px;font-weight:800;color:#34204e}
+.lead{margin:8px 0 31px;text-align:center;color:var(--muted);font-size:14px}
+.field{margin-bottom:18px}.field label{display:block;margin-bottom:8px;color:#44365a;font-size:13px;font-weight:800}
+.field input{width:100%;height:54px;padding:0 16px;border:1px solid #e5deed;border-radius:13px;background:#fbfaff;color:#271b3b;font:500 15px "Tajawal",sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.field input:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.12)}
+.password-row{position:relative}.password-row input{padding-left:52px}.toggle-pass{position:absolute;left:8px;top:7px;width:40px;height:40px;border:0;border-radius:9px;background:transparent;color:#8b7ca3;cursor:pointer}
+.forgot-row{display:flex;justify-content:flex-start;margin:-4px 0 22px}.forgot-row a{color:#6d28d9;font-size:13px;font-weight:800;text-decoration:none}.forgot-row a:hover{text-decoration:underline}
+.submit{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(110deg,#7c3aed,#5b21b6);color:#fff;font:800 16px "Tajawal",sans-serif;cursor:pointer;box-shadow:0 9px 20px rgba(109,40,217,.2);transition:transform .18s,box-shadow .18s,filter .18s}
+.submit:hover{filter:brightness(1.05);box-shadow:0 12px 24px rgba(109,40,217,.27)}.submit:active{transform:scale(.985)}.submit:disabled{opacity:.7;cursor:wait}
+.message{margin-top:17px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:11px;font-size:13px;line-height:1.8}.message:empty{display:none}.message.error{background:#fff1f2;border-color:#fecdd3;color:#be123c}.message.success{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.security-note{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:30px;color:#8d829d;font-size:11px}
+@media(max-width:760px){body{padding:13px}.admin-shell{grid-template-columns:1fr;min-height:auto;border-radius:21px}.admin-aside{padding:24px 25px 22px;min-height:220px}.brand-mark{width:46px;height:46px}.aside-copy{margin:24px 0 8px}.aside-copy h1{font-size:25px;margin:11px 0 5px}.aside-copy p{font-size:13px}.aside-foot{display:none}.admin-form-area{padding:34px 25px 39px}.lead{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="admin-shell">
+  <section class="admin-aside">
+    <div class="brand"><span class="brand-mark">🛡️</span><span><b>بوابة الإدارة</b><small>ADMINISTRATOR ACCESS</small></span></div>
+    <div class="aside-copy"><span class="overline">مساحة خاصة بالمسؤولين</span><h1>مرحباً بعودتك إلى لوحة الإدارة</h1><p>سجّل الدخول بحساب الإدارة لمتابعة إعدادات المنصة وإدارة المستخدمين والمحتوى.</p></div>
+    <div class="aside-foot">© 2026 منصة علي عليان الدولية</div>
+  </section>
+  <section class="admin-form-area">
+    <div class="form-wrap">
+      <div class="shield">♙</div>
+      <h2>تسجيل دخول الإدارة</h2>
+      <p class="lead">أدخل بيانات حساب المسؤول للمتابعة</p>
+      <form id="adminLoginForm" novalidate>
+        <div class="field"><label for="identity">البريد الإلكتروني أو رقم الهاتف</label><input id="identity" type="text" autocomplete="username" dir="auto" required></div>
+        <div class="field"><label for="password">كلمة المرور</label><div class="password-row"><input id="password" type="password" autocomplete="current-password" required><button class="toggle-pass" id="togglePass" type="button" aria-label="إظهار كلمة المرور">◉</button></div></div>
+        <div class="forgot-row"><a href="/admin-forgot-password.html">نسيت كلمة المرور؟</a></div>
+        <button class="submit" id="submitBtn" type="submit">دخول لوحة الإدارة</button>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+      </form>
+      <div class="security-note"><span>🔒</span> تحقق إداري مستقل — غير مرتبط بدخول الطلاب</div>
+    </div>
+  </section>
+</main>
+<script>
+const form=document.getElementById("adminLoginForm");
+const identity=document.getElementById("identity");
+const password=document.getElementById("password");
+const submit=document.getElementById("submitBtn");
+const message=document.getElementById("message");
+function showMessage(value,type="error"){message.textContent=value;message.className="message "+type;}
+document.getElementById("togglePass").addEventListener("click",()=>{password.type=password.type==="password"?"text":"password";});
+function safeAdminNext(raw){
+  if(!raw||raw.startsWith("//"))return "";
+  try{
+    const target=new URL(raw,location.origin);
+    if(target.origin!==location.origin)return "";
+    const path=target.pathname;
+    if(!(/^\/admin(?:-[a-z0-9-]+)?\.html$/i.test(path)||/^\/settings\/[a-z0-9-]+\/?$/i.test(path)))return "";
+    return path+target.search+target.hash;
+  }catch(_){return "";}
+}
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const account=identity.value.trim(),secret=password.value;
+  if(!account||!secret){showMessage("أدخل بيانات حساب الإدارة.");return;}
+  submit.disabled=true;submit.textContent="جارٍ التحقق من حساب الإدارة...";
+  try{
+    const response=await fetch("/api/auth/admin-login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({identity:account,password:secret})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.ok)throw new Error(data.message||"تعذر تسجيل دخول الإدارة.");
+    showMessage("تم التحقق من حساب الإدارة. جارٍ فتح لوحة التحكم...","success");
+    const target=safeAdminNext(new URLSearchParams(location.search).get("next"));
+    location.replace(target||data.redirect||"admin.html");
+  }catch(error){showMessage(error.message||"تعذر تسجيل الدخول.");}
+  finally{submit.disabled=false;submit.textContent="دخول لوحة الإدارة";}
+});
+</script>
+</body>
+</html>
