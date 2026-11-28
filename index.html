@@ -110,23 +110,10 @@ footer .footer-grid section:last-child .footer-line a:hover{transform:scale(.97)
 @media(max-width:1000px){.site-nav{gap:10px;padding-inline:16px}.site-nav nav{gap:6px}.site-nav nav a{font-size:15px;padding:11px 13px}.teacher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.site-nav nav{display:none}.nav-tools{margin-inline-start:auto}.auth-link{height:42px;padding:0 16px;font-size:14px}.tool{height:44px;min-width:46px}.hero .wrap,.about .wrap{grid-template-columns:1fr}.hero h1{font-size:34px}.hero-visual{height:280px}.grade-grid,.featured,.teacher-grid,.benefits,.footer-grid{grid-template-columns:1fr}.section{padding:45px 0}.section h2,.about h2{font-size:28px}.grade-card{min-height:280px}.grade-circle{width:180px;height:180px}.grade-circle span{width:136px;height:136px}.course-cover{height:220px}.about{padding:55px 0}.about .about-visual{min-height:250px}}
 </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body>
-<header class="site-nav" aria-label="التنقل الرئيسي">
-  <nav aria-label="القائمة الرئيسية">
-    <a href="index.html" aria-current="page">الرئيسية</a>
-    <a href="public-courses.html">الكورسات</a>
-    <a href="public-library.html">المكتبة</a>
-    <a href="public-blog.html">المدونة</a>
-    <a href="support.html">اتصل بنا</a>
-  </nav>
-  <div class="nav-tools">
-    <a class="auth-link register" href="register.html">إنشاء حساب</a>
-    <a class="auth-link login" href="login.html">تسجيل الدخول</a>
-    <button class="tool" type="button" aria-label="اللغة">🌐</button>
-  </div>
-  <img class="site-logo" data-site-logo alt="شعار المنصة" hidden>
-</header>
+<header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 
 <section class="hero">
   <div class="wrap">
@@ -286,6 +273,7 @@ footer .footer-grid section:last-child .footer-line a:hover{transform:scale(.97)
     });
 })();
 </script>
-<script src="/site-branding.js" defer></script>
+<script src="/site-navbar.js" defer></script>
+  <script src="/site-branding.js" defer></script>
 </body>
 </html>
