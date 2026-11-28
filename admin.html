@@ -60,6 +60,9 @@ button{font:inherit}
 .side-submenu-toggle .chev{transition:transform .2s}
 .side-submenu-toggle[aria-expanded="true"] .chev{transform:rotate(-90deg)}
 main{flex:1;min-width:0;padding:0 0 40px}
+main.admin-main{display:flex;flex-direction:column;min-width:0;padding:0}
+#adminContentFrame{display:block;width:100%;height:calc(100vh - 60px);min-height:calc(100vh - 60px);border:0;background:transparent}
+#adminContentFrame[hidden]{display:none!important}
 .wrap{padding:0 26px}
 .hero{background:linear-gradient(90deg,var(--hero2),var(--hero1));color:#fff;padding:22px 26px;display:flex;align-items:center;gap:16px}
 .hero .ico{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:28px}
@@ -148,7 +151,8 @@ main{flex:1;min-width:0;padding:0 0 40px}
     <a href="admin-center-codes.html"><span class="ic">🎟️</span>أكواد السنتر<span class="chev">‹</span></a>
   </aside>
 
-  <main>
+  <main class="admin-main">
+    <div id="dashboardHome">
     <section class="hero">
       <div class="ico">🏠</div>
       <div>
@@ -183,6 +187,8 @@ main{flex:1;min-width:0;padding:0 0 40px}
         <p class="updated" id="updatedAt"></p>
       </div>
     </div>
+    </div>
+    <iframe id="adminContentFrame" title="محتوى لوحة الإدارة" class="admin-content-frame" hidden></iframe>
   </main>
 </div>
 <button class="fab" id="helpBtn" type="button" aria-label="المساعدة">؟</button>
@@ -393,6 +399,7 @@ const adminMessagesToggle=$("adminMessagesToggle"),adminMessagesSubmenu=$("admin
 if(adminMessagesToggle&&adminMessagesSubmenu)adminMessagesToggle.addEventListener("click",()=>adminMessagesSubmenu.hidden=!adminMessagesSubmenu.hidden);
 loadDashboard();
 </script>
+  <script src="/admin-shell.js"></script>
   <script src="/site-branding.js" defer></script>
 </body>
 </html>
