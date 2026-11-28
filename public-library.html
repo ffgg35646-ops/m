@@ -193,8 +193,8 @@ footer a{transition:color .18s ease,transform .18s ease}footer .footer-grid sect
     state.filtered=state.products.filter(matches);state.page=Math.min(state.page,Math.max(1,Math.ceil(state.filtered.length/PAGE_SIZE)));
     $("resultsCount").textContent=state.filtered.length.toLocaleString("ar-EG")+" منتج";grid.replaceChildren();
     if(!state.filtered.length){
-      const empty=node("div","state");empty.append(node("strong","",state.products.length?"لا توجد منتجات مطابقة":"المكتبة فارغة حالياً"),
-        node("span","",state.products.length?"جرّب تغيير البحث أو نوع المنتج.":"ستظهر الكتب والموارد هنا بمجرد إضافتها وتفعيلها من لوحة الإدارة."));
+      const empty=node("div","state");empty.append(node("strong","",state.products.length?"لا توجد منتجات مطابقة":"لا توجد منتجات في المكتبة حالياً"),
+        node("span","",state.products.length?"جرّب تغيير البحث أو نوع المنتج.":"لم تتم إضافة كتب أو موارد للعرض بعد. ستظهر هنا بمجرد نشرها من لوحة الإدارة."));
       grid.appendChild(empty);pagination.hidden=true;return;
     }
     state.filtered.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE).forEach(product=>grid.appendChild(renderCard(product)));renderPagination();
