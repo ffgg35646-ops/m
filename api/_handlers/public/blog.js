@@ -88,12 +88,19 @@ module.exports = async function handler(req, res) {
           tag: 1, categoryName: 1, publishedAt: 1, createdAt: 1, sortOrder: 1
         }
       }).sort({ publishedAt: -1, createdAt: -1, _id: -1 }).limit(LIMIT).toArray(),
-      database.collection(CATEGORIES).find({
-        $and: [
-          { $or: [{ deletedAt: { $exists: false } }, { deletedAt: null }] }
-        ]
-      }, { projection: { name: 1, sortOrder: 1, order: 1 } })
-        .sort({ sortOrder: 1, order: 1, name: 1 }).limit(300).toArray()
+      (async () => {
+        try {
+          return await database.collection(CATEGORIES).find({
+            $and: [
+              { $or: [{ deletedAt: { $exists: false } }, { deletedAt: null }] }
+            ]
+          }, { projection: { name: 1, sortOrder: 1, order: 1 } })
+            .sort({ sortOrder: 1, order: 1, name: 1 }).limit(300).toArray();
+        } catch (error) {
+          if (isMissingCollectionError(error)) return [];
+          throw error;
+        }
+      })()
     ]);
 
     const categoryMap = new Map(categoryRows.map(row => [String(row._id), value(row.name, 140)]));
