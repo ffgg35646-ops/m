@@ -37,7 +37,7 @@ async function requireStudent(req) {
     tokenHash, expiresAt: { $gt: new Date() }
   });
   if (!session) return { ok: false, status: 401, message: "انتهت جلسة الدخول. سجل الدخول مرة أخرى." };
-  if (session.authCollection !== USERS || session.sessionType === "admin") return { ok: false, status: 403, message: "هذه الصفحة متاحة لحسابات الطلاب فقط." };
+  if (session.authCollection !== USERS || session.sessionType !== "student") return { ok: false, status: 403, message: "هذه الصفحة متاحة لحسابات الطلاب فقط." };
   const user = await database.collection(USERS).findOne({ _id: session.userId });
   if (!user) return { ok: false, status: 401, message: "حساب الطالب غير موجود." };
   const status = text(user.status, 40).toLowerCase();
