@@ -1,5 +1,5 @@
 const { ObjectId } = require("mongodb");
-const { json, db: getDatabase } = require("../../_lib/auth");
+const { json, db: getDatabase, isMissingCollectionError } = require("../../_lib/auth");
 const { requireAdmin, roleAllows, normalizeRole } = require("../../_lib/admin");
 
 const EXAMS = process.env.EXAMS_COLLECTION || "exams";
@@ -80,7 +80,12 @@ function publicExam(doc) {
 }
 async function loadCapabilities(database, auth) {
   if (auth.builtInAdmin) return { view: true, create: true, edit: true, delete: true };
-  const roles = await database.collection(ROLES).find({ isActive: { $ne: false } }).toArray();
+  let roles = [];
+  try {
+    roles = await database.collection(ROLES).find({ isActive: { $ne: false } }).toArray();
+  } catch (error) {
+    if (!isMissingCollectionError(error)) throw error;
+  }
   const role = roles.find(item => normalizeRole(item.roleName) === normalizeRole(auth.roleName));
   const allows = action => roleAllows(role, { section: SECTION, module: MODULE, action });
   return {
@@ -89,6 +94,15 @@ async function loadCapabilities(database, auth) {
     edit: allows("تعديل"),
     delete: allows("حذف")
   };
+}
+
+async function loadRowsOrEmpty(database, collection, query, sort, limit) {
+  try {
+    return await database.collection(collection).find(query).sort(sort).limit(limit).toArray();
+  } catch (error) {
+    if (isMissingCollectionError(error)) return [];
+    throw error;
+  }
 }
 async function audit(database, auth, action, examId, details = {}) {
   try {
@@ -194,16 +208,16 @@ module.exports = async function handler(req, res) {
 
       const [capabilities, courseDocs, examDocs] = await Promise.all([
         loadCapabilities(database, auth),
-        database.collection(COURSES)
-          .find({ deletedAt: { $exists: false }, status: { $nin: ["deleted", "محذوف"] } })
-          .sort({ sortOrder: 1, createdAt: -1 })
-          .limit(500)
-          .toArray(),
-        database.collection(EXAMS)
-          .find({ deletedAt: { $exists: false }, status: { $ne: "deleted" } })
-          .sort({ updatedAt: -1, createdAt: -1 })
-          .limit(MAX_EXAMS)
-          .toArray()
+        loadRowsOrEmpty(
+          database, COURSES,
+          { deletedAt: { $exists: false }, status: { $nin: ["deleted", "محذوف"] } },
+          { sortOrder: 1, createdAt: -1 }, 500
+        ),
+        loadRowsOrEmpty(
+          database, EXAMS,
+          { deletedAt: { $exists: false }, status: { $ne: "deleted" } },
+          { updatedAt: -1, createdAt: -1 }, MAX_EXAMS
+        )
       ]);
 
       const courses = courseDocs.map(course => ({
