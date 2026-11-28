@@ -250,7 +250,7 @@ async function loadDashboard() {
   try {
     const response = await fetch("/api/admin/dashboard", { credentials:"same-origin", cache:"no-store" });
     if (response.status === 401 || response.status === 403) {
-      location.replace("login.html");
+      location.replace("/admin-login.html");
       return;
     }
     const data = await response.json();
@@ -331,8 +331,8 @@ document.addEventListener("keydown", event => {
 });
 $("profileLogoutBtn").addEventListener("click", async () => {
   $("profileLogoutBtn").disabled = true;
-  try { await fetch("/api/auth/logout", { method:"POST", credentials:"same-origin" }); }
-  finally { location.replace("login.html"); }
+  try { await fetch("/api/auth/logout", { method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"}, body:JSON.stringify({scope:"admin"}) }); }
+  finally { location.replace("/admin-login.html"); }
 });
 $("tourBtn").addEventListener("click", () => showModal("جولة لوحة التحكم", "تعرض هذه الصفحة أعداد المستخدمين والمسؤولين والكورسات والتسجيلات والطلبات والكوبونات وأكواد الاشتراك من MongoDB. لا تُعرض أرقام تجريبية. حدود الباقة والتخزين تظهر فقط بعد ضبط متغيراتها في Vercel."));
 $("helpBtn").addEventListener("click", () => location.href = "support.html");
