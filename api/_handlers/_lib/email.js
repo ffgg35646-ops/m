@@ -1,3 +1,4 @@
+const nodemailer = require("nodemailer");
 const { required } = require("./auth");
 
 function escapeHtml(value) {
@@ -27,7 +28,7 @@ function codeEmailTemplate({ name, code, purpose }) {
       : "رمز استعادة كلمة المرور | منصة علي عليان الدولية";
   const safeName = escapeHtml(name || "صديقنا");
   const safeCode = escapeHtml(code);
-  const appUrl = escapeHtml(process.env.APP_URL || "https://alielian.com");
+  const appUrl = escapeHtml(process.env.APP_URL || "https://m-aa-9a62.vercel.app");
   const html = [
     '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>',
     '<body style="margin:0;padding:28px 12px;background:#f3f6fa;color:#1e293b;font-family:Tahoma,Arial,sans-serif">',
@@ -46,7 +47,7 @@ function codeEmailTemplate({ name, code, purpose }) {
     '<div style="display:inline-block;padding:8px 13px;border-radius:8px;background:#fff8e8;color:#97630b;font-size:12px;font-weight:bold">⏱ الرمز صالح لمدة 10 دقائق فقط</div>',
     '<p style="font-size:12px;line-height:1.9;color:#94a3b8;margin:22px auto 0;max-width:430px">' + note + '</p></td></tr>',
     '<tr><td style="padding:18px 22px;background:#f8fafc;border-top:1px solid #e8eef4;text-align:center">',
-    '<a href="' + appUrl + '" style="font-size:12px;color:#1289a7;text-decoration:none;font-weight:bold">alielian.com</a>',
+    '<a href="' + appUrl + '" style="font-size:12px;color:#1289a7;text-decoration:none;font-weight:bold">فتح المنصة</a>',
     '<div style="font-size:10px;color:#a0acb8;margin-top:8px">© ' + new Date().getFullYear() + ' منصة علي عليان الدولية — جميع الحقوق محفوظة</div>',
     '</td></tr></table><p style="max-width:580px;margin:14px auto 0;text-align:center;color:#a0acb8;font-size:10px">هذه رسالة آلية، يرجى عدم الرد عليها.</p></body></html>'
   ].join("");
@@ -54,28 +55,30 @@ function codeEmailTemplate({ name, code, purpose }) {
   return { subject, html, text };
 }
 
+let transporter;
+function gmailTransport() {
+  if (!transporter) {
+    transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: required("GMAIL_USER"),
+        pass: required("GMAIL_APP_PASSWORD").replace(/\s+/g, "")
+      }
+    });
+  }
+  return transporter;
+}
+
 async function sendCodeEmail({ to, name, code, purpose }) {
   const template = codeEmailTemplate({ name, code, purpose });
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: "Bearer " + required("RESEND_API_KEY"),
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      from: required("EMAIL_FROM"),
-      to: [to],
-      subject: template.subject,
-      html: template.html,
-      text: template.text
-    })
+  const from = process.env.EMAIL_FROM || required("GMAIL_USER");
+  return gmailTransport().sendMail({
+    from,
+    to,
+    subject: template.subject,
+    html: template.html,
+    text: template.text
   });
-  if (!response.ok) {
-    const details = await response.text();
-    console.error("email provider error:", response.status, details.slice(0, 500));
-    throw new Error("Email provider rejected the message");
-  }
-  return response.json().catch(() => ({}));
 }
 
 module.exports = { sendCodeEmail, codeEmailTemplate, escapeHtml };
