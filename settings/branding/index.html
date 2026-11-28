@@ -713,7 +713,7 @@
       $("saveSettingsBtn").disabled = true;
       try {
         const response = await fetch("/api/admin/settings", { credentials: "same-origin", cache: "no-store" });
-        if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
           location.replace("/admin-login.html");
           return;
         }
@@ -756,7 +756,7 @@
           body: JSON.stringify({ settings: collectSettings() })
         });
         const data = await response.json();
-        if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
           location.replace("/admin-login.html");
           return;
         }
