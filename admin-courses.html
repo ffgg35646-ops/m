@@ -377,14 +377,14 @@ function renderEnrollments() {
 async function apiGet(url = "/api/admin/courses") {
   const response = await fetch(url, {credentials:"same-origin",cache:"no-store"});
   const data = await response.json();
-  if (response.status === 401) { location.replace("login.html"); return null; }
+  if (response.status === 401) { location.replace("/admin-login.html"); return null; }
   if (!response.ok || !data.ok) throw new Error(data.message || "تعذر تحميل البيانات.");
   return data;
 }
 async function apiPost(payload) {
   const response = await fetch("/api/admin/courses", {method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const data = await response.json();
-  if (response.status === 401) { location.replace("login.html"); return null; }
+  if (response.status === 401) { location.replace("/admin-login.html"); return null; }
   if (!response.ok || !data.ok) throw new Error(data.message || "تعذر تنفيذ العملية.");
   return data;
 }
@@ -537,7 +537,7 @@ try {const saved=localStorage.getItem("admin-theme");if(saved)document.documentE
 const menuButton=$("adminMenuBtn"), menu=$("adminProfileMenu");
 menuButton.addEventListener("click",event=>{event.stopPropagation();menu.hidden=!menu.hidden;menuButton.setAttribute("aria-expanded",String(!menu.hidden));});
 document.addEventListener("click",event=>{if(!event.target.closest(".user-menu")){menu.hidden=true;menuButton.setAttribute("aria-expanded","false");}});
-$("logoutBtn").addEventListener("click",async()=>{try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"});}finally{location.replace("login.html");}});
+$("logoutBtn").addEventListener("click",async()=>{try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({scope:"admin"})});}finally{location.replace("/admin-login.html");}});
 $("tourBtn").addEventListener("click",()=>toast("يمكنك إضافة الدورات وربطها بالفئات والسنوات والمواد، ثم إضافة الأقسام والعناصر ومراجعة الاشتراكات من تفاصيل الدورة."));
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeCourseEditor();closeContentModal();menu.hidden=true;menuButton.setAttribute("aria-expanded","false");}});
 loadCourses(true);
