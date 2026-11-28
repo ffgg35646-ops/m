@@ -90,25 +90,10 @@ footer a{transition:color .18s ease,transform .18s ease}footer .footer-grid sect
 @media(max-width:760px){.site-nav nav{display:none}.nav-tools{margin-inline-start:auto}.auth-link{height:41px;padding:0 12px;font-size:13px}.tool{height:41px;min-width:41px}.hero{min-height:290px}.hero h1{font-size:29px}.hero p{font-size:15px}.wrap{width:calc(100% - 28px)}.blog-head{align-items:flex-start;flex-direction:column}.blog{grid-template-columns:1fr}.bimg{height:210px}.footer-grid{grid-template-columns:1fr;gap:25px}.modal-article{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.post,.site-nav nav a,.auth-link,.read-more{transition:none}.post:hover{transform:none}}
 </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body>
-<header class="site-nav" aria-label="التنقل الرئيسي">
-  <nav aria-label="القائمة الرئيسية">
-    <a href="index.html">الرئيسية</a>
-    <a href="public-courses.html">الكورسات</a>
-    <a href="#">الجلسات المباشرة</a>
-    <a href="public-library.html">المكتبة</a>
-    <a href="public-blog.html" aria-current="page">المدونة</a>
-    <a href="support.html">اتصل بنا</a>
-  </nav>
-  <div class="nav-tools">
-    <a class="auth-link register" href="register.html">إنشاء حساب</a>
-    <a class="auth-link login" href="login.html">تسجيل الدخول</a>
-    <button class="tool" type="button" aria-label="اللغة">🌐</button>
-    <span class="tool" aria-label="العملة">EGP</span>
-  </div>
-  <img class="site-logo" data-site-logo alt="شعار المنصة" hidden>
-</header>
+<header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 
 <section class="hero">
   <div class="circle c1"></div><div class="circle c2"></div><div class="circle c3"></div>
@@ -311,6 +296,7 @@ footer a{transition:color .18s ease,transform .18s ease}footer .footer-grid sect
   loadBlog();
 })();
 </script>
-<script src="/site-branding.js" defer></script>
+<script src="/site-navbar.js" defer></script>
+  <script src="/site-branding.js" defer></script>
 </body>
 </html>
