@@ -144,7 +144,7 @@
         headers:{ "Content-Type":"application/json", ...(options.headers || {}) }
       });
       const payload = await response.json().catch(() => ({}));
-      if (response.status === 401 || response.status === 403) { location.replace("login.html"); throw new Error(payload.message || "انتهت الجلسة أو لا تملك صلاحية الدخول."); }
+      if (response.status === 401 || response.status === 403) { location.replace("/admin-login.html"); throw new Error(payload.message || "انتهت الجلسة أو لا تملك صلاحية الدخول."); }
       if (!response.ok || !payload.ok) throw new Error(payload.message || "تعذر تنفيذ العملية.");
       return payload;
     }
@@ -398,7 +398,7 @@
     $("refreshNotifications").addEventListener("click", loadNotifications);
     $("logoutBtn").addEventListener("click", async () => {
       try { await fetch("/api/auth/logout", {method:"POST", credentials:"same-origin"}); }
-      finally { location.replace("login.html"); }
+      finally { location.replace("/admin-login.html"); }
     });
 
     loadMessages();
