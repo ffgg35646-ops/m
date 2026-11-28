@@ -1,7 +1,7 @@
 "use strict";
 
 const { ObjectId } = require("mongodb");
-const { db, json, method } = require("../_lib/auth");
+const { db, json, method, isMissingCollectionError } = require("../_lib/auth");
 
 const PRODUCTS = process.env.LIBRARY_PRODUCTS_COLLECTION || process.env.LIBRARY_COLLECTION || "library_products";
 const SETTINGS = process.env.PLATFORM_SETTINGS_COLLECTION || "platform_settings";
@@ -123,6 +123,15 @@ module.exports = async function handler(req, res) {
       truncated: rows.length === LIMIT
     });
   } catch (error) {
+    if (isMissingCollectionError(error)) {
+      return json(res, 200, {
+        ok: true,
+        products: [],
+        currency: "EGP",
+        generatedAt: new Date().toISOString(),
+        truncated: false
+      });
+    }
     console.error("public library failed:", error.message);
     return json(res, 503, {
       ok: false,
