@@ -246,12 +246,16 @@ function fillCourseOptions(selectedId) {
 }
 function fillExamOptions(selectedId = "") {
   const select = $("examSelect");
-  select.replaceChildren(new Option("— امتحان جديد —", ""));
-  examsForCourse().forEach(exam => {
+  const courseExams = examsForCourse();
+  select.replaceChildren(new Option(
+    courseExams.length ? "— امتحان جديد —" : "لا توجد امتحانات محفوظة لهذا الكورس — إنشاء امتحان جديد",
+    ""
+  ));
+  courseExams.forEach(exam => {
     const label = exam.title + " (" + exam.questionCount + " سؤال)";
     select.add(new Option(label, exam.id));
   });
-  if (selectedId && examsForCourse().some(exam => exam.id === selectedId)) select.value = selectedId;
+  if (selectedId && courseExams.some(exam => exam.id === selectedId)) select.value = selectedId;
 }
 function loadExamIntoEditor(exam) {
   state.selectedExamId = exam ? exam.id : null;
