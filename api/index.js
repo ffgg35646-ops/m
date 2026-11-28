@@ -33,6 +33,7 @@ const routes = Object.freeze({
   "auth/forgot-password": require("./_handlers/auth/forgot-password"),
   "auth/login": require("./_handlers/auth/login"),
   "auth/admin-login": require("./_handlers/auth/admin-login"),
+  "auth/admin-register": require("./_handlers/auth/admin-register"),
   "auth/admin-forgot-password": require("./_handlers/auth/admin-forgot-password"),
   "auth/admin-reset-password": require("./_handlers/auth/admin-reset-password"),
   "auth/logout": require("./_handlers/auth/logout"),
