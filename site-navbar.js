@@ -3,7 +3,7 @@
   if (window.__globalSiteNavbarInstalled) return;
   window.__globalSiteNavbarInstalled = true;
 
-  const path = (location.pathname || "/").replace(/\\/+$/, "").toLowerCase();
+  const path = (location.pathname || "/").toLowerCase();
   const currentPage = path.endsWith("/public-courses.html") ? "courses"
     : path.endsWith("/public-library.html") ? "library"
     : path.endsWith("/public-blog.html") ? "blog"
