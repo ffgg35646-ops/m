@@ -1,5 +1,5 @@
 "use strict";
-const { json } = require("../_lib/auth");
+const { json, isMissingCollectionError } = require("../_lib/auth");
 const { requireStudent, ownedBookRows } = require("./_lib");
 
 module.exports = async function(req, res) {
@@ -13,6 +13,9 @@ module.exports = async function(req, res) {
     const books = await ownedBookRows(auth.database, auth.user);
     return json(res, 200, { ok: true, books, count: books.length, generatedAt: new Date().toISOString() });
   } catch (error) {
+    if (isMissingCollectionError(error)) {
+      return json(res, 200, { ok: true, books: [], count: 0, generatedAt: new Date().toISOString() });
+    }
     console.error("student books failed:", error.message);
     return json(res, 500, { ok: false, message: "تعذر تحميل كتبك حالياً." });
   }
