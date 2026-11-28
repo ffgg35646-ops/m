@@ -23,21 +23,14 @@ module.exports = async function handler(req, res) {
     const recent = await resets.findOne({ email, createdAt: { $gt: new Date(Date.now() - 60_000) } });
     if (recent) return json(res, 429, { ok: false, message: "انتظر دقيقة قبل طلب كود جديد." });
 
-    const userCollection = database.collection(USERS);
-    const adminCollectionName = collectionName();
-    const [student, admin] = await Promise.all([
-      userCollection.findOne({ email }),
-      adminCollectionName === USERS ? Promise.resolve(null) : database.collection(adminCollectionName).findOne({ email })
-    ]);
-    const user = student || admin;
-    const targetCollection = student ? USERS : (admin ? adminCollectionName : null);
+    const user = await database.collection(USERS).findOne({ email });
 
-    // Same public response whether or not the email exists.
-    if (user && targetCollection) {
+    // The student recovery endpoint never searches or resets an administrator account.
+    if (user) {
       const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, "0");
       await resets.deleteMany({ email });
       await resets.insertOne({
-        email, userId: user._id, collection: targetCollection,
+        email, userId: user._id, collection: USERS,
         codeHash: hashCode(code), attempts: 0,
         createdAt: new Date(), expiresAt: new Date(Date.now() + 10 * 60_000)
       });
