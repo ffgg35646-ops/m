@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
     const database = await db();
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
     const session = await database.collection("auth_sessions").findOne({tokenHash,expiresAt:{$gt:new Date()}});
-    if (!session || session.sessionType === "admin" || session.authCollection !== (process.env.USERS_COLLECTION || "users")) return json(res,401,{ok:false});
+    if (!session || session.sessionType !== "student" || session.authCollection !== (process.env.USERS_COLLECTION || "users")) return json(res,401,{ok:false});
     const refreshedExpiry = new Date(Date.now() + 100 * 365 * 24 * 60 * 60 * 1000);
     const refreshedMaxAge = Math.floor((refreshedExpiry.getTime() - Date.now()) / 1000);
     await database.collection("auth_sessions").updateOne({_id:session._id},{$set:{expiresAt:refreshedExpiry,lastSeenAt:new Date()}});
