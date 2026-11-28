@@ -1,4 +1,5 @@
 "use strict";
+const { isMissingCollectionError } = require("../_lib/auth");
 const { json } = require("../_lib/auth");
 const {
   requireStudent, text, array, idValue, ownedCourseRows, getOwnedCourse,
@@ -22,17 +23,34 @@ module.exports = async function(req, res) {
     if (!auth.ok) return json(res, auth.status, { ok: false, message: auth.message });
 
     if (req.method === "GET") {
-      const courses = await ownedCourseRows(auth.database, auth.user);
+      let courses = [];
+      try {
+        courses = await ownedCourseRows(auth.database, auth.user);
+      } catch (error) {
+        if (!isMissingCollectionError(error)) throw error;
+      }
       const courseIds = courses.map(course => course.id);
       if (!courseIds.length) return json(res, 200, { ok: true, exams: [], attempts: [] });
-      const examRows = await auth.database.collection(EXAMS).find({
-        courseId: { $in: courseIds },
-        deletedAt: { $exists: false },
-        status: "active",
-        isActive: { $ne: false }
-      }).sort({ createdAt: -1 }).limit(500).toArray();
-      const attempts = await auth.database.collection(ATTEMPTS).find(userLookup(auth.user))
-        .sort({ submittedAt: -1, createdAt: -1 }).limit(1000).toArray();
+
+      let examRows = [];
+      try {
+        examRows = await auth.database.collection(EXAMS).find({
+          courseId: { $in: courseIds },
+          deletedAt: { $exists: false },
+          status: "active",
+          isActive: { $ne: false }
+        }).sort({ createdAt: -1 }).limit(500).toArray();
+      } catch (error) {
+        if (!isMissingCollectionError(error)) throw error;
+      }
+
+      let attempts = [];
+      try {
+        attempts = await auth.database.collection(ATTEMPTS).find(userLookup(auth.user))
+          .sort({ submittedAt: -1, createdAt: -1 }).limit(1000).toArray();
+      } catch (error) {
+        if (!isMissingCollectionError(error)) throw error;
+      }
       const grouped = new Map();
       for (const attempt of attempts) {
         const examId = String(attempt.examId || "");
@@ -127,6 +145,9 @@ module.exports = async function(req, res) {
     res.setHeader("Allow", "GET, POST");
     return json(res, 405, { ok: false, message: "طريقة الطلب غير مدعومة." });
   } catch (error) {
+    if (req.method === "GET" && isMissingCollectionError(error)) {
+      return json(res, 200, { ok: true, exams: [], attempts: [] });
+    }
     console.error("student exams failed:", error.message);
     return json(res, 500, { ok: false, message: "تعذر تحميل أو حفظ الامتحانات حالياً." });
   }
