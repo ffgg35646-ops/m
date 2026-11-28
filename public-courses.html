@@ -108,25 +108,10 @@ footer .footer-grid section:last-child .footer-line a:hover{color:#20b9ad;transf
 @media(max-width:760px){.site-nav nav{display:none}.nav-tools{margin-inline-start:auto}.auth-link{height:41px;padding:0 13px;font-size:13px}.tool{height:41px;min-width:41px}.hero{min-height:290px;padding-bottom:72px}.hero h1{font-size:32px}.hero p{font-size:15px}.wrap{padding:0 14px}.filter{padding:20px 16px}.grid{grid-template-columns:1fr;gap:18px}.thumb{height:205px}.results-head{align-items:start;flex-direction:column}.footer-grid{grid-template-columns:1fr}.modal-actions{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.course-card,.site-nav nav a,.auth-link,.card-actions a,.card-actions button{transition:none}.course-card:hover{transform:none}}
 </style>
+  <link rel="stylesheet" href="/site-navbar.css">
 </head>
 <body>
-<header class="site-nav" aria-label="التنقل الرئيسي">
-  <nav aria-label="القائمة الرئيسية">
-    <a href="index.html">الرئيسية</a>
-    <a href="public-courses.html" aria-current="page">الكورسات</a>
-    <a href="#">الجلسات المباشرة</a>
-    <a href="public-library.html">المكتبة</a>
-    <a href="public-blog.html">المدونة</a>
-    <a href="support.html">اتصل بنا</a>
-  </nav>
-  <div class="nav-tools">
-    <a class="auth-link register" href="register.html">إنشاء حساب</a>
-    <a class="auth-link login" href="login.html">تسجيل الدخول</a>
-    <button class="tool" type="button" aria-label="اللغة">🌐</button>
-    <span class="tool" aria-label="العملة" id="currencyLabel">EGP</span>
-  </div>
-  <img class="site-logo" data-site-logo alt="شعار المنصة" hidden>
-</header>
+<header class="global-site-navbar" aria-label="التنقل الرئيسي"></header>
 
 <section class="hero">
   <div class="circle c1"></div><div class="circle c2"></div><div class="circle c3"></div><div class="circle c4"></div>
@@ -421,7 +406,8 @@ footer .footer-grid section:last-child .footer-line a:hover{color:#20b9ad;transf
   loadCourses();
 })();
 </script>
-<script src="/site-branding.js" defer></script>
+<script src="/site-navbar.js" defer></script>
+  <script src="/site-branding.js" defer></script>
 <script src="/student-navbar.js" defer></script>
 </body>
 </html>
