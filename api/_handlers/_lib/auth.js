@@ -24,6 +24,30 @@ function collectionName() {
   return process.env.AUTH_COLLECTION || "admins";
 }
 
+// Keep role checks identical in login and protected admin APIs.
+// Existing sessions may contain mixed-case or padded role values.
+const ADMIN_ROLES = new Set([
+  "admin",
+  "super_admin",
+  "owner",
+  "administrator",
+  "مدير النظام",
+  "مدير",
+  "مسؤول"
+]);
+
+function normalizeRole(role) {
+  return String(role ?? "")
+    .normalize("NFKC")
+    .trim()
+    .replace(/\\s+/g, " ")
+    .toLowerCase();
+}
+
+function isAdminRole(role) {
+  return ADMIN_ROLES.has(normalizeRole(role));
+}
+
 function json(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json; charset=utf-8").json(body);
 }
@@ -52,4 +76,4 @@ function safeEqual(a, b) {
   return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
-module.exports = { db, collectionName, json, method, hashCode, hashPassword, safeEqual, required };
+module.exports = { db, collectionName, json, method, hashCode, hashPassword, safeEqual, required, normalizeRole, isAdminRole };
