@@ -8,7 +8,8 @@ function escapeHtml(value) {
 
 function codeEmailTemplate({ name, code, purpose }) {
   const registration = purpose === "registration";
-  const heading = registration ? "تأكيد البريد الإلكتروني" : "استعادة كلمة المرور";
+  const adminPassword = purpose === "admin-password";
+  const heading = registration ? "تأكيد البريد الإلكتروني" : adminPassword ? "استعادة كلمة مرور الإدارة" : "استعادة كلمة المرور";
   const intro = registration
     ? "أدخل رمز التأكيد التالي لإكمال إنشاء حسابك على المنصة."
     : "استخدم رمز التحقق التالي لإعادة تعيين كلمة المرور الخاصة بحسابك.";
@@ -17,7 +18,9 @@ function codeEmailTemplate({ name, code, purpose }) {
     : "إذا لم تطلب تغيير كلمة المرور، يمكنك تجاهل هذه الرسالة بأمان.";
   const subject = registration
     ? "تأكيد بريدك الإلكتروني | منصة علي عليان الدولية"
-    : "رمز استعادة كلمة المرور | منصة علي عليان الدولية";
+    : adminPassword
+      ? "رمز استعادة كلمة مرور الإدارة | منصة علي عليان الدولية"
+      : "رمز استعادة كلمة المرور | منصة علي عليان الدولية";
   const safeName = escapeHtml(name || "صديقنا");
   const safeCode = escapeHtml(code);
   const appUrl = escapeHtml(process.env.APP_URL || "https://alielian.com");
@@ -26,7 +29,7 @@ function codeEmailTemplate({ name, code, purpose }) {
     '<body style="margin:0;padding:28px 12px;background:#f3f6fa;color:#1e293b;font-family:Tahoma,Arial,sans-serif">',
     '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + heading + ' - رمز صالح لمدة 10 دقائق.</div>',
     '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:580px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden">',
-    '<tr><td style="padding:30px 24px;text-align:center;background:linear-gradient(135deg,#279be4 0%,#1c8ed6 55%,#1579ba 100%);color:#fff">',
+    '<tr><td style="padding:30px 24px;text-align:center;background:${adminPassword ? "linear-gradient(135deg,#7c3aed 0%,#6d28d9 55%,#4c1d95 100%" : "linear-gradient(135deg,#279be4 0%,#1c8ed6 55%,#1579ba 100%"});color:#fff">',
     '<div style="width:54px;height:54px;line-height:54px;border-radius:16px;margin:0 auto 13px;background:#ffffff26;border:1px solid #ffffff55;font-size:27px">🎓</div>',
     '<div style="font-size:22px;font-weight:800">منصة علي عليان الدولية</div><div style="font-size:12px;margin-top:7px;color:#e8f6ff">TEACHING PORTALS</div></td></tr>',
     '<tr><td style="padding:32px 28px 24px;text-align:center">',
