@@ -35,7 +35,11 @@ module.exports = async function handler(req, res) {
     );
     if (!claimed.modifiedCount) return json(res, 409, { ok: false, message: "تم استخدام هذا الكود بالفعل. اطلب كوداً جديداً." });
 
-    const targetCollection = record.collection || collectionName();
+    const targetCollection = record.collection || USERS;
+    if (targetCollection !== USERS) {
+      await resets.deleteOne({ _id: record._id });
+      return json(res, 400, { ok: false, message: "كود الاستعادة غير صالح لهذا الحساب. اطلب كوداً جديداً." });
+    }
     const credentials = await hashPassword(password);
     const updated = await database.collection(targetCollection).updateOne(
       { _id: record.userId, email },
@@ -47,8 +51,8 @@ module.exports = async function handler(req, res) {
     }
 
     await resets.deleteOne({ _id: record._id });
-    await database.collection("auth_sessions").deleteMany({ userId: record.userId });
-    res.setHeader("Set-Cookie", "ali_admin_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
+    await database.collection("auth_sessions").deleteMany({ userId: record.userId, authCollection: USERS });
+    res.setHeader("Set-Cookie", "ali_student_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
     return json(res, 200, { ok: true, message: "تم تغيير كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن." });
   } catch (error) {
     console.error("password reset failed:", error.message);
