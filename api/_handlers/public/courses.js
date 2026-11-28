@@ -1,7 +1,7 @@
 "use strict";
 
 const { ObjectId } = require("mongodb");
-const { db, json, method } = require("../_lib/auth");
+const { db, json, method, isMissingCollectionError } = require("../_lib/auth");
 
 const COURSES = process.env.COURSES_COLLECTION || "courses";
 const SETTINGS = process.env.PLATFORM_SETTINGS_COLLECTION || "platform_settings";
@@ -174,6 +174,16 @@ module.exports = async function handler(req, res) {
       truncated: rows.length === LIMIT
     });
   } catch (error) {
+    if (isMissingCollectionError(error)) {
+      return json(res, 200, {
+        ok: true,
+        courses: [],
+        currency: "EGP",
+        filters: { categories: [], grades: [], subjects: [], tracks: [] },
+        generatedAt: new Date().toISOString(),
+        truncated: false
+      });
+    }
     console.error("public courses failed:", error.message);
     return json(res, 503, {
       ok: false,
