@@ -161,7 +161,7 @@
     async function loadProfile() {
       try {
         const response = await fetch("/api/admin/profile", { credentials:"same-origin", cache:"no-store" });
-        if (response.status === 401 || response.status === 403) { location.replace("/admin-login.html"); return; }
+        if (response.status === 401) { location.replace("/admin-login.html"); return; }
         const data = await response.json();
         if (!response.ok || !data.ok) throw new Error(data.message || "تعذر تحميل بيانات الحساب.");
         renderProfile(data.user);
@@ -244,7 +244,7 @@
           })
         });
         const data = await response.json();
-        if (response.status === 401 || response.status === 403) { location.replace("/admin-login.html"); return; }
+        if (response.status === 401) { location.replace("/admin-login.html"); return; }
         if (!response.ok || !data.ok) throw new Error(data.message || "تعذر حفظ المعلومات.");
         renderProfile(data.user);
         showToast(data.message || "تم تحديث المعلومات الشخصية بنجاح.");
@@ -267,7 +267,7 @@
         });
         const data = await response.json();
         if (response.status === 401 && data.message === "يلزم تسجيل الدخول.") { location.replace("/admin-login.html"); return; }
-        if (response.status === 401 || response.status === 403) throw new Error(data.message || "تعذر التحقق من صلاحية الحساب.");
+        if (response.status === 403) throw new Error(data.message || "ليس لديك صلاحية تغيير كلمة المرور.");
         if (!response.ok || !data.ok) throw new Error(data.message || "تعذر تغيير كلمة المرور.");
         $("passwordForm").reset();
         $("updatedAtText").textContent = formattedDate(data.updatedAt || new Date().toISOString());
