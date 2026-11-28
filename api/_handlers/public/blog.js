@@ -1,7 +1,7 @@
 "use strict";
 
 const { ObjectId } = require("mongodb");
-const { db, json, method } = require("../_lib/auth");
+const { db, json, method, isMissingCollectionError } = require("../_lib/auth");
 
 const POSTS = process.env.BLOG_POSTS_COLLECTION || "blog_posts";
 const CATEGORIES = process.env.BLOG_CATEGORIES_COLLECTION || "blog_categories";
@@ -122,6 +122,15 @@ module.exports = async function handler(req, res) {
       truncated: rows.length === LIMIT
     });
   } catch (error) {
+    if (isMissingCollectionError(error)) {
+      return json(res, 200, {
+        ok: true,
+        posts: [],
+        categories: [],
+        generatedAt: new Date().toISOString(),
+        truncated: false
+      });
+    }
     console.error("public blog failed:", error.message);
     return json(res, 503, {
       ok: false,
