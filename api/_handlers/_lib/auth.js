@@ -33,7 +33,8 @@ const ADMIN_ROLES = new Set([
   "administrator",
   "مدير النظام",
   "مدير",
-  "مسؤول"
+  "مسؤول",
+  "مالك"
 ]);
 
 function normalizeRole(role) {

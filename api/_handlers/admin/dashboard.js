@@ -1,5 +1,5 @@
-const crypto = require("crypto");
-const { db, collectionName, json, method, isAdminRole } = require("../_lib/auth");
+const { json, method } = require("../_lib/auth");
+const { requireAdmin } = require("../_lib/admin");
 
 const numberEnv = (name) => {
   if (process.env[name] === undefined || process.env[name] === "") return null;
@@ -11,30 +11,15 @@ module.exports = async function handler(req, res) {
   if (!method(req, res, "GET")) return;
 
   try {
-    const token = String(req.headers.cookie || "")
-      .split(";")
-      .map((part) => part.trim())
-      .find((part) => part.startsWith("ali_admin_session="))
-      ?.slice("ali_admin_session=".length);
-
-    if (!token) return json(res, 401, { ok: false, message: "يلزم تسجيل الدخول." });
-
-    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
-    const database = await db();
-    const session = await database.collection("auth_sessions").findOne({
-      tokenHash,
-      expiresAt: { $gt: new Date() }
+    const auth = await requireAdmin(req, {
+      section: "إدارة المؤسسة",
+      module: "لوحة التحكم",
+      action: "عرض"
     });
-    if (!session || session.sessionType !== "admin" || !isAdminRole(session.role)) {
-      return json(res, 403, { ok: false, message: "ليس لديك صلاحية دخول لوحة الإدارة." });
-    }
+    if (!auth.ok) return json(res, auth.status, { ok: false, message: auth.message });
 
-    const adminCollection = session.authCollection || collectionName();
-    const admin = await database.collection(adminCollection).findOne(
-      { _id: session.userId },
-      { projection: { name: 1, fullName: 1, email: 1, role: 1 } }
-    );
-    if (!admin) return json(res, 401, { ok: false, message: "الحساب غير موجود." });
+    const database = auth.database;
+    const admin = auth.admin;
 
     const collections = {
       admins: collectionName(),
