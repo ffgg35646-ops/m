@@ -47,7 +47,7 @@ async function requireAdmin(req, permission = null) {
     tokenHash,
     expiresAt: { $gt: new Date() }
   });
-  if (!session || session.sessionType === "student") return { ok: false, status: 401, message: "انتهت جلسة الإدارة. سجل الدخول من بوابة الإدارة." };
+  if (!session || session.sessionType !== "admin") return { ok: false, status: 401, message: "انتهت جلسة الإدارة. سجل الدخول من بوابة الإدارة." };
 
   const adminCollection = session.authCollection || collectionName();
   const admin = await database.collection(adminCollection).findOne(
