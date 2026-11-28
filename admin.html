@@ -249,8 +249,9 @@ async function loadDashboard() {
   $("stats").hidden = true;
   try {
     const response = await fetch("/api/admin/dashboard", { credentials:"same-origin", cache:"no-store" });
-    if (response.status === 401 || response.status === 403) {
-      location.replace("/admin-login.html");
+    if (response.status === 401) {
+      const requested = location.pathname + location.search;
+      location.replace("/admin-login.html?next=" + encodeURIComponent(requested));
       return;
     }
     const data = await response.json();
