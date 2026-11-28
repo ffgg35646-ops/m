@@ -98,7 +98,10 @@
 
     if (!route.home) {
       const nextSrc = new URL(route.href, window.location.origin).href;
-      if (frame.src !== nextSrc) frame.src = nextSrc;
+      if (frame.src !== nextSrc) {
+        frame.style.opacity = "0";
+        frame.src = nextSrc;
+      }
     }
     updateActiveNavigation(route);
   }
@@ -131,7 +134,8 @@
   }
 
   document.addEventListener("click", (event) => {
-    handleAdminLink(event, event.target.closest("a[href]"));
+    const target = event.target;
+    handleAdminLink(event, target && typeof target.closest === "function" ? target.closest("a[href]") : null);
   }, true);
 
   frame.addEventListener("load", () => {
@@ -154,7 +158,7 @@
         style.textContent =
           "html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important}" +
           "body{margin:0!important;background:transparent!important}" +
-          "header.topbar,header.top,.topbar,.side,.sidebar,.admin-sidebar{display:none!important}" +
+          "body>header,header.topbar,header.top,.topbar,.side,.sidebar,.admin-sidebar{display:none!important}" +
           "body>.flex.min-h-screen,body>.admin-layout,body>.shell,body>.layout{display:block!important;min-height:0!important;height:auto!important}" +
           "body>.flex.min-h-screen>aside,body>.admin-layout>aside,body>.shell>aside,body>.layout>aside{display:none!important}" +
           "body>.flex.min-h-screen>main,body>.admin-layout>main,body>.shell>main,body>.layout>main,body>main,main.main-content{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}" +
@@ -163,10 +167,13 @@
         childDocument.head.appendChild(style);
       }
 
+      frame.style.opacity = "1";
+
       if (!childDocument.documentElement.dataset.adminShellNavigationBound) {
         childDocument.documentElement.dataset.adminShellNavigationBound = "true";
         childDocument.addEventListener("click", (event) => {
-          handleAdminLink(event, event.target.closest("a[href]"));
+          const target = event.target;
+          handleAdminLink(event, target && typeof target.closest === "function" ? target.closest("a[href]") : null);
         }, true);
       }
     } catch (error) {
