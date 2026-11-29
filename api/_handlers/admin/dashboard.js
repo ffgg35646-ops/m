@@ -32,11 +32,15 @@ module.exports = async function handler(req, res) {
       codes: process.env.ACCESS_CODES_COLLECTION || "access_codes"
     };
 
-    const existingRows = await database.listCollections(
-      { name: { $in: [...new Set(Object.values(collections))] } },
-      { nameOnly: true }
-    ).toArray();
-    const existing = new Set(existingRows.map((row) => row.name));
+    // listCollections name filters are not consistently supported by MongoDB-compatible
+    // deployments. Read names once, then filter locally to avoid server-side regex errors.
+    const existingRows = await database.listCollections({}, { nameOnly: true }).toArray();
+    const expectedCollections = new Set(Object.values(collections));
+    const existing = new Set(
+      existingRows
+        .filter((row) => expectedCollections.has(row.name))
+        .map((row) => row.name)
+    );
     const count = (name, query = {}) => existing.has(name)
       ? database.collection(name).countDocuments(query)
       : Promise.resolve(null);
