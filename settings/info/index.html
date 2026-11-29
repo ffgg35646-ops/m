@@ -64,7 +64,7 @@
       const name = $('organizationName').value.trim();
       const email = $('organizationEmail').value.trim();
       if (!name) { $('saveState').textContent = 'اكتب اسم المؤسسة أولاً.'; $('organizationName').focus(); return; }
-      if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) { $('saveState').textContent = 'أدخل بريدًا إلكترونيًا صحيحًا.'; $('organizationEmail').focus(); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) { $('saveState').textContent = 'أدخل بريدًا إلكترونيًا صحيحًا.'; $('organizationEmail').focus(); return; }
       const button = $('saveButton');
       button.disabled = true;
       button.innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-2"></i>جارٍ الحفظ...';
