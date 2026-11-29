@@ -4,32 +4,6 @@ const { requireAdmin } = require("../_lib/admin");
 const COLLECTION = process.env.ACADEMIC_STRUCTURE_COLLECTION || "academic_structure";
 const IMAGE_LIMIT = 380000;
 
-const DEFAULT_STRUCTURE = {
-  categories: [
-    { id: "cat-1", name: "النيل", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "cat-2", name: "IGCSE", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "cat-3", name: "البكالوريا المصرية", createdAt: "2026-04-19T00:00:00.000Z" },
-    { id: "cat-4", name: "American Diploma", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "cat-5", name: "أبناؤنا في الخارج ( المسار المصري )", createdAt: "2026-05-07T00:00:00.000Z" },
-    { id: "cat-6", name: "الكورسات المجانية", createdAt: "2026-04-22T00:00:00.000Z" },
-    { id: "cat-7", name: "تعليم اللغة لغير الناطقين بها", createdAt: "2026-05-08T00:00:00.000Z" }
-  ],
-  years: [
-    { id: "year-1", name: "KG1 , KG2", category: "النيل", color: "#3b82f6", imageText: "KG1", createdAt: "2026-08-31T00:00:00.000Z" },
-    { id: "year-2", name: "Grade 1", category: "النيل", color: "#3b82f6", imageText: "Gr 1", createdAt: "2026-07-26T00:00:00.000Z" },
-    { id: "year-3", name: "Grade 2", category: "النيل", color: "#3b82f6", imageText: "Gr 2", createdAt: "2026-08-15T00:00:00.000Z" },
-    { id: "year-4", name: "Grade 3", category: "النيل", color: "#3b82f6", imageText: "Gr 3", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "year-5", name: "Grade 4", category: "النيل", color: "#3b82f6", imageText: "Gr 4", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "year-6", name: "Grade 5", category: "النيل", color: "#3b82f6", imageText: "Gr 5", createdAt: "2026-04-18T00:00:00.000Z" }
-  ],
-  subjects: [
-    { id: "subject-1", name: "النيل", description: "مهارة القراءة و الكتابة والاستماع والتحدث والنحو", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "subject-2", name: "البكالوريا - اللغة العربية", description: "قراءة، نصوص، بلاغة، نحو، أدب، تعبير", createdAt: "2026-05-08T00:00:00.000Z" },
-    { id: "subject-3", name: "Arabic - American diploma", description: "قراءة، نصوص، بلاغة، نحو، أدب، تعبير", createdAt: "2026-07-14T00:00:00.000Z" },
-    { id: "subject-4", name: "IGCSE, Arabic", description: "Edexcel 4AA1 - 0508 - 7180", createdAt: "2026-04-18T00:00:00.000Z" },
-    { id: "subject-5", name: "الدين الإسلامي", description: "American diploma - IGCSE - البكالوريا المصرية", createdAt: "2026-07-14T00:00:00.000Z" }
-  ]
-};
 
 function textValue(value, label, max = 160, required = true) {
   const valueText = String(value ?? "").trim().slice(0, max);
@@ -66,7 +40,7 @@ function normalizeStructure(input, previous) {
     throw new Error("بيانات الهيكل الأكاديمي غير صحيحة.");
   }
 
-  const old = previous || DEFAULT_STRUCTURE;
+  const old = previous || { categories: [], years: [], subjects: [] };
   const oldByType = {
     categories: new Map((old.categories || []).map(item => [String(item.id), item])),
     years: new Map((old.years || []).map(item => [String(item.id), item])),
@@ -140,16 +114,8 @@ function normalizeStructure(input, previous) {
   return { categories, years, subjects };
 }
 
-async function readOrSeed(collection) {
-  let saved = await collection.findOne({ _id: "main" });
-  if (!saved) {
-    await collection.updateOne(
-      { _id: "main" },
-      { $setOnInsert: { ...DEFAULT_STRUCTURE, createdAt: new Date(), updatedAt: new Date() } },
-      { upsert: true }
-    );
-    saved = await collection.findOne({ _id: "main" });
-  }
+async function readCurrent(collection) {
+  const saved = await collection.findOne({ _id: "main" });
   return {
     categories: Array.isArray(saved?.categories) ? saved.categories : [],
     years: Array.isArray(saved?.years) ? saved.years : [],
@@ -172,7 +138,7 @@ module.exports = async function handler(req, res) {
     if (!auth.ok) return json(res, auth.status, { ok: false, message: auth.message });
 
     const collection = auth.database.collection(COLLECTION);
-    const current = await readOrSeed(collection);
+    const current = await readCurrent(collection);
 
     if (req.method === "GET") {
       return json(res, 200, {
