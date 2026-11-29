@@ -138,41 +138,10 @@ footer .footer-grid section:last-child .footer-line a:hover{transform:scale(.97)
   </div>
 </section>
 
-<section class="section" id="featured-courses">
+<section class="section" id="featured-courses" hidden>
   <div class="wrap">
     <div class="center"><div class="eyebrow">الكورسات المميزة</div><h2>استكشف كورساتنا المميزة</h2></div>
-    <div class="featured">
-      <article class="course-card"><div class="course-cover">Cambridge Arabic 7180 Course</div><div class="course-body"><h3>Cambridge Arabic 7180 Course</h3><div class="tags"><span>Cambridge Arabic 7180</span><span>IGCSE, Arabic</span></div><div class="actions"><a class="join" href="courses.html">اشترك الآن • 700.00 EGP</a><a class="details" href="courses.html">تفاصيل الكورس</a></div></div></article>
-      <article class="course-card"><div class="course-cover">البكالوريا المصرية</div><div class="course-body"><h3>اللغة العربية - الثاني الثانوي</h3><div class="tags"><span>البكالوريا</span><span>اللغة العربية</span></div><div class="actions"><a class="join" href="courses.html">اشترك الآن • 500.00 EGP</a><a class="details" href="courses.html">تفاصيل الكورس</a></div></div></article>
-      <article class="course-card"><div class="course-cover">Grade 3<br>اللغة العربية</div><div class="course-body"><h3>Arabic Course 3</h3><div class="tags"><span>Grade 3</span><span>النيل</span></div><div class="actions"><a class="join" href="courses.html">اشترك الآن • 500.00 EGP</a><a class="details" href="courses.html">تفاصيل الكورس</a></div></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="wrap">
-    <h2>المدرسين</h2>
-    <div class="teacher-grid">
-      <div class="teacher" role="button" tabindex="0" aria-label="العودة إلى أعلى الصفحة: علي محمد عليان"><div class="person">👤</div>علي محمد عليان<br>Arabic Teacher</div>
-      <div class="teacher" role="button" tabindex="0" aria-label="العودة إلى أعلى الصفحة: Eman Farid"><div class="person">👩‍🎓</div>Eman Farid<br>Math Teacher</div>
-      <div class="teacher" role="button" tabindex="0" aria-label="العودة إلى أعلى الصفحة: Ahmed Mohamed"><div class="person">👤</div>Ahmed Mohamed<br>Math Teacher</div>
-      <div class="teacher" role="button" tabindex="0" aria-label="العودة إلى أعلى الصفحة: Hassan Aba Zeed"><div class="person">👤</div>Hassan Aba Zeed<br>English Teacher</div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="eyebrow">مميزاتنا</div>
-    <h2>لماذا تختارنا؟</h2>
-    <div class="benefits">
-      <article class="benefit"><div class="icon">📖</div><div><h3>محتوى تعليمي متميز</h3><p>دورات تعليمية عالية الجودة مع شرح مفصل ومبسط لجميع المواد الدراسية.</p></div></article>
-      <article class="benefit"><div class="icon">📝</div><div><h3>امتحانات دورية</h3><p>يمكنك حل الامتحانات المخصصة لكل درس وتحميل ملفات الكورس.</p></div></article>
-      <article class="benefit"><div class="icon">🔍</div><div><h3>مراجعات مجانية</h3><p>نقدم مراجعات مستمرة مع كل وحدة ومراجعات شاملة.</p></div></article>
-      <article class="benefit"><div class="icon">📊</div><div><h3>مشاهدات غير محدودة للكورسات</h3><p>يمكنك مشاهدة الكورسات حتى نهاية السنة الدراسية.</p></div></article>
-      <article class="benefit"><div class="icon">🎟️</div><div><h3>خصومات مستمرة</h3><p>نقدم خصومات مستمرة على الكورسات والدورات التعليمية.</p></div></article>
-      <article class="benefit"><div class="icon">💻</div><div><h3>مرونة في التعلم</h3><p>تعلم في الوقت والمكان المناسب لك مع إمكانية الوصول للمحتوى.</p></div></article>
-    </div>
+    <div class="featured" id="featuredCoursesGrid"></div>
   </div>
 </section>
 
@@ -195,20 +164,6 @@ footer .footer-grid section:last-child .footer-line a:hover{transform:scale(.97)
   </div>
   <div class="copyright">© 2026 منصة علي عليان الدولية جميع الحقوق محفوظة</div>
 </footer>
-<script>
-(function () {
-  document.querySelectorAll(".teacher").forEach(card => {
-    const goToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-    card.addEventListener("click", goToTop);
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        goToTop();
-      }
-    });
-  });
-})();
-</script>
 <script>
 (function () {
   const tabs = document.getElementById("gradeCategories");
@@ -273,6 +228,89 @@ footer .footer-grid section:last-child .footer-line a:hover{transform:scale(.97)
     });
 })();
 </script>
+<script>
+(function () {
+  const section = document.getElementById("featured-courses");
+  const grid = document.getElementById("featuredCoursesGrid");
+  if (!section || !grid) return;
+
+  const make = (tag, className, value) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (value !== undefined) element.textContent = value;
+    return element;
+  };
+
+  function renderCourse(course, currency) {
+    const card = make("article", "course-card");
+    const cover = make("div", "course-cover");
+    if (course.image) {
+      const image = make("img");
+      image.src = course.image;
+      image.alt = course.title || "صورة الكورس";
+      image.loading = "lazy";
+      image.style.cssText = "width:100%;height:100%;object-fit:cover";
+      image.addEventListener("error", () => {
+        cover.replaceChildren(make("span", "", course.title || "كورس"));
+      }, { once: true });
+      cover.appendChild(image);
+    } else {
+      cover.textContent = course.title || "كورس";
+    }
+
+    const body = make("div", "course-body");
+    body.appendChild(make("h3", "", course.title || ""));
+    if (course.description) body.appendChild(make("p", "", course.description));
+
+    const tags = make("div", "tags");
+    [course.category, course.grade, course.subject].filter(Boolean).slice(0, 3)
+      .forEach(value => tags.appendChild(make("span", "", value)));
+    if (tags.childElementCount) body.appendChild(tags);
+
+    const actions = make("div", "actions");
+    const details = make("a", "details", "تفاصيل الكورس");
+    details.href = "course-details.html?courseId=" + encodeURIComponent(course.id);
+    const browse = make("a", "join", course.isFree ? "ابدأ التعلم" : "عرض التفاصيل");
+    browse.href = details.href;
+    actions.append(browse, details);
+    body.appendChild(actions);
+
+    if (!course.isFree && Number.isFinite(Number(course.price))) {
+      const price = make("p", "course-price");
+      try {
+        price.textContent = new Intl.NumberFormat("ar-EG", {
+          style: "currency", currency: currency || "EGP", maximumFractionDigits: 2
+        }).format(Number(course.price));
+      } catch (_) {
+        price.textContent = Number(course.price).toFixed(2) + " " + (currency || "EGP");
+      }
+      body.insertBefore(price, actions);
+    }
+    card.append(cover, body);
+    return card;
+  }
+
+  fetch("/api/public/courses", { credentials: "same-origin", cache: "no-store" })
+    .then(response => {
+      if (!response.ok) throw new Error("تعذر تحميل الكورسات.");
+      return response.json();
+    })
+    .then(data => {
+      const courses = data && data.ok && Array.isArray(data.courses) ? data.courses : [];
+      if (!courses.length) {
+        section.hidden = true;
+        return;
+      }
+      grid.replaceChildren(...courses.slice(0, 6).map(course => renderCourse(course, data.currency)));
+      section.hidden = false;
+    })
+    .catch(() => {
+      grid.replaceChildren();
+      section.hidden = true;
+    });
+})();
+</script>
+
 <script src="/site-navbar.js" defer></script>
   <script src="/site-branding.js" defer></script>
 </body>
