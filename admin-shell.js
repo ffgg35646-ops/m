@@ -18,7 +18,6 @@
     "/admin-center-codes.html"
   ]);
   const settingsPaths = new Set([
-    "/settings/info",
     "/settings/branding",
     "/settings/contact",
     "/settings/currency",
@@ -45,7 +44,8 @@
     if (path === "/admin.html") {
       return { home: true, path: "/admin.html", search: "", hash: "", href: "/admin.html" };
     }
-    if (settingsPaths.has(path)) path += "/";
+    if (path === "/settings/info") path = "/settings-info.html";
+    else if (settingsPaths.has(path)) path += "/";
     else if (!pagePaths.has(path)) return null;
 
     return {

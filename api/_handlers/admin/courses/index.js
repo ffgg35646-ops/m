@@ -236,6 +236,7 @@ async function write(db, auth, action, data) {
   if (action === "createCourse") {
     await validateAcademic(db, data);
     const doc = cleanCourse(data);
+    doc.sections = [{ id: "sec-" + new ObjectId().toString(), title: "دروس الدورة", sortOrder: 0, items: [] }];
     doc.pinned = false; doc.isPinned = false;
     doc.sortOrder = await collection.countDocuments({ deletedAt: { $exists: false } });
     doc.createdAt = now; doc.createdBy = auth.admin._id;
