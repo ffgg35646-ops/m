@@ -1,4 +1,4 @@
-const { json, method } = require("../_lib/auth");
+const { collectionName, json, method } = require("../_lib/auth");
 const { requireAdmin } = require("../_lib/admin");
 
 const numberEnv = (name) => {
@@ -143,7 +143,7 @@ module.exports = async function handler(req, res) {
       admin: {
         name: admin.fullName || admin.name || admin.email || "مدير النظام",
         email: admin.email || "",
-        role: admin.role || session.role
+        role: admin.role || auth.roleName
       },
       site: { url: appUrl, name: siteName },
       plan: {
