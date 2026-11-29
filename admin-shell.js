@@ -18,6 +18,7 @@
     "/admin-center-codes.html"
   ]);
   const settingsPaths = new Set([
+    "/settings/info",
     "/settings/branding",
     "/settings/contact",
     "/settings/currency",
