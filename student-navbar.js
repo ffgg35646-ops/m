@@ -14,6 +14,65 @@
       if (!data?.ok || !name || role !== 'student') return;
       document.documentElement.dataset.studentAuthenticated = 'true';
 
+      // Keep the student navigation consistent with the dashboard on every student page.
+      const currentPage = window.location.pathname.split('/').pop() || 'dashboard.html';
+      const activeKey = ['courses.html', 'course-details.html'].includes(currentPage) ? 'courses'
+        : ['library.html', 'library-details.html'].includes(currentPage) ? 'library'
+        : currentPage === 'blog.html' ? 'blog'
+        : currentPage === 'student-support.html' ? 'support'
+        : currentPage === 'dashboard.html' ? 'home' : '';
+      const navigationLinks = [
+        ['home', 'الرئيسية', 'dashboard.html'],
+        ['courses', 'كورساتي', 'courses.html'],
+        ['library', 'كتبي', 'library.html'],
+        ['blog', 'المدونة', 'blog.html'],
+        ['support', 'تواصل معنا', 'student-support.html']
+      ];
+      document.querySelectorAll('header .topnav, header .toplinks, header[data-shared-page-nav] nav').forEach(nav => {
+        nav.replaceChildren();
+        navigationLinks.forEach(([key, label, href]) => {
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          if (key === activeKey) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+          }
+          nav.appendChild(link);
+        });
+      });
+      if (!document.getElementById('student-navigation-consistency')) {
+        const style = document.createElement('style');
+        style.id = 'student-navigation-consistency';
+        style.textContent = `
+          header.top, header.topbar, header.nav[data-shared-page-nav] {
+            min-height:66px!important;height:66px!important;padding:0 clamp(14px,3vw,38px)!important;
+            background:#fff!important;border-bottom:1px solid #e8edf3!important;box-shadow:none!important;
+            display:flex!important;align-items:center!important;justify-content:space-between!important;
+            gap:18px!important;position:sticky!important;top:0!important;z-index:50!important;
+          }
+          header.top .topnav, header.topbar .toplinks, header.nav[data-shared-page-nav] nav {
+            display:flex!important;align-items:center!important;gap:22px!important;
+          }
+          header.top .topnav a, header.topbar .toplinks a, header.nav[data-shared-page-nav] nav a {
+            color:#475569!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;
+            padding:8px 0!important;border:0!important;background:transparent!important;
+          }
+          header.top .topnav a.active, header.topbar .toplinks a.active,
+          header.nav[data-shared-page-nav] nav a[aria-current="page"] {
+            color:#168bd0!important;position:relative!important;
+          }
+          header.top .topnav a.active:after, header.topbar .toplinks a.active:after,
+          header.nav[data-shared-page-nav] nav a[aria-current="page"]:after {
+            content:"";position:absolute;inset-inline:0;bottom:-17px;height:2px;background:#168bd0;border-radius:2px;
+          }
+          @media(max-width:760px){
+            header.top,header.topbar,header.nav[data-shared-page-nav]{min-height:60px!important;height:60px!important;padding:0 12px!important}
+            header.top .topnav,header.topbar .toplinks{display:none!important}
+          }`;
+        document.head.appendChild(style);
+      }
+
       document.querySelectorAll('[data-student-name]').forEach(node => {
         node.textContent = name;
       });
