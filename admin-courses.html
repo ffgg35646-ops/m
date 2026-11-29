@@ -471,7 +471,9 @@ async function saveCourse(event) {
       expiryMode: $("expiryMode").value, accessEndsAt: $("accessEndsAt").value, accessDays: Number($("accessDays").value)
     };
     const result = await apiPost(payload); if (!result) return;
-    closeCourseEditor(); toast(result.message || "تم الحفظ بنجاح."); if (!state.editorId && result.id) { await openCourseDetails(result.id); } else { await loadCourses(false); }
+    const createdCourseId = state.editorId ? null : result.id;
+    closeCourseEditor(); toast(result.message || "تم الحفظ بنجاح.");
+    if (createdCourseId) await openCourseDetails(createdCourseId); else await loadCourses(false);
   } catch (error) { toast(error.message || "تعذر حفظ الدورة.", true); }
   finally { state.saving = false; button.disabled = false; button.textContent = "💾 حفظ الدورة"; }
 }
